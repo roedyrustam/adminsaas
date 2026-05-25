@@ -1,0 +1,3287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Central Control — Portal Admin Premium</title>
+    <!-- Meta SEO -->
+    <meta name="description" content="Portal Kontrol Terpusat untuk Seluruh Portofolio Aplikasi SaaS Anda. Pantau metrik, kesehatan server, manajemen tenant, dan konfigurasi API Key dengan visualisasi premium.">
+    <meta name="author" content="Roedy Rustam">
+    <!-- Google Fonts & Lucide Icons -->
+    <link rel="stylesheet" href="src/css/style.css">
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- ==========================================
+             SIDEBAR NAVIGASI
+             ========================================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">
+                    <i data-lucide="layers"></i>
+                </div>
+                <span class="brand-name">SAAS CENTRAL</span>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-tab="dashboard">
+                    <a href="javascript:void(0)">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-tab="apps">
+                    <a href="javascript:void(0)">
+                        <i data-lucide="server"></i>
+                        <span>SaaS Directory</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-tab="tenants">
+                    <a href="javascript:void(0)">
+                        <i data-lucide="users"></i>
+                        <span>Tenants & Billing</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-tab="logs">
+                    <a href="javascript:void(0)">
+                        <i data-lucide="terminal"></i>
+                        <span>System Logs</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-tab="devtools">
+                    <a href="javascript:void(0)">
+                        <i data-lucide="wrench"></i>
+                        <span>DevTools Hub</span>
+                    </a>
+                </li>
+                <li class="menu-item" data-tab="settings">
+                    <a href="javascript:void(0)">
+                        <i data-lucide="settings"></i>
+                        <span>Global Settings</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-avatar">AD</div>
+                <div class="user-info">
+                    <span class="user-name">Admin Director</span>
+                    <span class="user-role">Super Admin</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ==========================================
+             MAIN CONTENT AREA
+             ========================================== -->
+        <div class="main-wrapper">
+            
+            <!-- Main Header -->
+            <header class="main-header">
+                <div class="header-search">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="global-search" placeholder="Cari tenant, log, atau aplikasi...">
+                </div>
+                
+                <div class="header-actions">
+                    <div class="icon-btn" onclick="showToast('Sistem sinkronisasi berhasil dijalankan!', 'success')">
+                        <i data-lucide="refresh-cw"></i>
+                    </div>
+                    <div class="icon-btn">
+                        <i data-lucide="bell"></i>
+                        <span class="badge-dot"></span>
+                    </div>
+                    <div class="icon-btn" id="mobile-toggle" onclick="toggleSidebar()">
+                        <i data-lucide="menu"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content Body -->
+            <main class="content-body">
+                
+                <!-- Page Intro -->
+                <div class="page-intro">
+                    <div>
+                        <h1 class="page-title" id="tab-heading">SaaS Control Dashboard</h1>
+                        <p class="page-subtitle" id="tab-subheading">Pantau seluruh metrik produk SaaS Anda secara real-time.</p>
+                    </div>
+                    <div class="page-actions" id="page-action-container">
+                        <button class="btn btn-primary" onclick="openModal('add-app-modal')">
+                            <i data-lucide="plus-circle"></i> Tambah Aplikasi SaaS
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ==========================================
+                     TAB CONTENT: DASHBOARD
+                     ========================================== -->
+                <section class="tab-content active" id="content-dashboard">
+                    <!-- Metrics Row -->
+                    <div class="metrics-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Total Pendapatan (MRR)</span>
+                                <div class="stat-icon-wrap success">
+                                    <i data-lucide="dollar-sign"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="mrr-val">$9,850</div>
+                            <div class="stat-trend up">
+                                <i data-lucide="trending-up"></i>
+                                <span>+14.2%</span>
+                                <span class="stat-trend-label">Bulan lalu</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Total Tenant Aktif</span>
+                                <div class="stat-icon-wrap primary">
+                                    <i data-lucide="users"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="tenant-val">274</div>
+                            <div class="stat-trend up">
+                                <i data-lucide="trending-up"></i>
+                                <span>+8.6%</span>
+                                <span class="stat-trend-label">Minggu ini</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">Uptime Layanan (Avg)</span>
+                                <div class="stat-icon-wrap secondary">
+                                    <i data-lucide="activity"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">99.98%</div>
+                            <div class="stat-trend up">
+                                <i data-lucide="check-circle"></i>
+                                <span>Optimal</span>
+                                <span class="stat-trend-label">Semua API</span>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-title">System Error Logs</span>
+                                <div class="stat-icon-wrap warning">
+                                    <i data-lucide="alert-triangle"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value" id="log-count">0</div>
+                            <div class="stat-trend down" id="log-trend">
+                                <i data-lucide="check"></i>
+                                <span>Aman</span>
+                                <span class="stat-trend-label">Tidak ada error fatal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Core Layout -->
+                    <div class="dashboard-grid" style="margin-top: 30px;">
+                        
+                        <!-- Visual Dynamic Line Chart (Renders Premium HSL Glow via SVG) -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="line-chart" style="color: hsl(var(--accent-primary));"></i>
+                                    Pertumbuhan Lintas Aplikasi (6 Bulan Terakhir)
+                                </h3>
+                                <div class="card-actions">
+                                    <span class="status-pill online"><span class="pulse-dot"></span> Live Data Feed</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Legend & Interactive Elements (Phase 2 Upgrade) -->
+                            <div class="chart-legend">
+                                <button class="chart-legend-btn active" onclick="filterTelemetryChart('all')" id="chart-btn-all">
+                                    <span class="legend-dot" style="background: hsl(var(--accent-primary)); box-shadow: 0 0 6px hsl(var(--accent-primary));"></span>
+                                    Semua Aplikasi
+                                </button>
+                                <button class="chart-legend-btn" onclick="filterTelemetryChart('pos')" id="chart-btn-pos">
+                                    <span class="legend-dot" style="background: hsl(var(--accent-emerald)); box-shadow: 0 0 6px hsl(var(--accent-emerald));"></span>
+                                    POS SaaS App
+                                </button>
+                                <button class="chart-legend-btn" onclick="filterTelemetryChart('hr')" id="chart-btn-hr">
+                                    <span class="legend-dot" style="background: hsl(var(--accent-secondary)); box-shadow: 0 0 6px hsl(var(--accent-secondary));"></span>
+                                    HR & Staff SaaS
+                                </button>
+                                <button class="chart-legend-btn" onclick="filterTelemetryChart('school')" id="chart-btn-school">
+                                    <span class="legend-dot" style="background: hsl(var(--color-warning)); box-shadow: 0 0 6px hsl(var(--color-warning));"></span>
+                                    EduSchool SaaS
+                                </button>
+                                <button class="chart-legend-btn" onclick="filterTelemetryChart('mail')" id="chart-btn-mail">
+                                    <span class="legend-dot" style="background: hsl(var(--color-danger)); box-shadow: 0 0 6px hsl(var(--color-danger));"></span>
+                                    Mail Automation
+                                </button>
+                            </div>
+                            
+                            <!-- Elegant Custom SVG Graph -->
+                            <div style="position: relative; height: 260px; width: 100%;">
+                                <div class="chart-tooltip" id="chart-tooltip"></div>
+                                <svg viewBox="0 0 600 240" style="width: 100%; height: 100%; overflow: visible;">
+                                    <defs>
+                                        <linearGradient id="glow-grad" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="hsla(var(--accent-primary), 0.3)" id="glow-grad-start" />
+                                            <stop offset="100%" stop-color="hsla(var(--accent-primary), 0.0)" />
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Grid lines -->
+                                    <line x1="50" y1="30" x2="550" y2="30" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                                    <line x1="50" y1="80" x2="550" y2="80" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                                    <line x1="50" y1="130" x2="550" y2="130" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                                    <line x1="50" y1="180" x2="550" y2="180" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+                                    <!-- Month Labels -->
+                                    <text x="50" y="210" fill="hsl(var(--text-muted))" font-size="11" text-anchor="middle">Jan</text>
+                                    <text x="150" y="210" fill="hsl(var(--text-muted))" font-size="11" text-anchor="middle">Feb</text>
+                                    <text x="250" y="210" fill="hsl(var(--text-muted))" font-size="11" text-anchor="middle">Mar</text>
+                                    <text x="350" y="210" fill="hsl(var(--text-muted))" font-size="11" text-anchor="middle">Apr</text>
+                                    <text x="450" y="210" fill="hsl(var(--text-muted))" font-size="11" text-anchor="middle">Mei</text>
+                                    <text x="550" y="210" fill="hsl(var(--text-muted))" font-size="11" text-anchor="middle">Jun</text>
+                                    
+                                    <!-- Glow Area Fill -->
+                                    <path id="telemetry-glow-path" d="M 50 180 L 50 160 Q 100 130 150 140 T 250 100 T 350 90 T 450 60 T 550 40 L 550 180 Z" fill="url(#glow-grad)" style="transition: d 0.4s cubic-bezier(0.16, 1, 0.3, 1);" />
+                                    
+                                    <!-- Neon Gradient Line -->
+                                    <path id="telemetry-line-path" d="M 50 160 Q 100 130 150 140 T 250 100 T 350 90 T 450 60 T 550 40" 
+                                          fill="none" stroke="hsl(var(--accent-primary))" stroke-width="3" 
+                                          stroke-linecap="round" stroke-linejoin="round"
+                                          style="filter: drop-shadow(0px 4px 8px hsla(var(--accent-primary), 0.5)); transition: d 0.4s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.4s ease, filter 0.4s ease;" />
+                                    
+                                    <!-- Data Dots -->
+                                    <circle id="telemetry-dot-0" cx="50" cy="160" r="4.5" fill="hsl(var(--accent-secondary))" stroke="#fff" stroke-width="1.5" style="transition: cy 0.4s cubic-bezier(0.16, 1, 0.3, 1), r 0.15s ease, fill 0.4s ease; cursor: pointer;" onmouseenter="showTelemetryTooltip(0, this, event)" onmouseleave="hideTelemetryTooltip()" />
+                                    <circle id="telemetry-dot-1" cx="150" cy="140" r="4.5" fill="hsl(var(--accent-secondary))" stroke="#fff" stroke-width="1.5" style="transition: cy 0.4s cubic-bezier(0.16, 1, 0.3, 1), r 0.15s ease, fill 0.4s ease; cursor: pointer;" onmouseenter="showTelemetryTooltip(1, this, event)" onmouseleave="hideTelemetryTooltip()" />
+                                    <circle id="telemetry-dot-2" cx="250" cy="100" r="4.5" fill="hsl(var(--accent-secondary))" stroke="#fff" stroke-width="1.5" style="transition: cy 0.4s cubic-bezier(0.16, 1, 0.3, 1), r 0.15s ease, fill 0.4s ease; cursor: pointer;" onmouseenter="showTelemetryTooltip(2, this, event)" onmouseleave="hideTelemetryTooltip()" />
+                                    <circle id="telemetry-dot-3" cx="350" cy="90" r="4.5" fill="hsl(var(--accent-secondary))" stroke="#fff" stroke-width="1.5" style="transition: cy 0.4s cubic-bezier(0.16, 1, 0.3, 1), r 0.15s ease, fill 0.4s ease; cursor: pointer;" onmouseenter="showTelemetryTooltip(3, this, event)" onmouseleave="hideTelemetryTooltip()" />
+                                    <circle id="telemetry-dot-4" cx="450" cy="60" r="4.5" fill="hsl(var(--accent-secondary))" stroke="#fff" stroke-width="1.5" style="transition: cy 0.4s cubic-bezier(0.16, 1, 0.3, 1), r 0.15s ease, fill 0.4s ease; cursor: pointer;" onmouseenter="showTelemetryTooltip(4, this, event)" onmouseleave="hideTelemetryTooltip()" />
+                                    <circle id="telemetry-dot-5" cx="550" cy="40" r="4.5" fill="hsl(var(--accent-secondary))" stroke="#fff" stroke-width="1.5" style="transition: cy 0.4s cubic-bezier(0.16, 1, 0.3, 1), r 0.15s ease, fill 0.4s ease; cursor: pointer;" onmouseenter="showTelemetryTooltip(5, this, event)" onmouseleave="hideTelemetryTooltip()" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Live Tenant Activity Feed Ticker Card -->
+                        <div class="card" style="margin-top: 30px;">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="activity" style="color: hsl(var(--accent-secondary));"></i>
+                                    Aktivitas Pengguna Real-Time (Live Feed)
+                                </h3>
+                                <div class="card-actions">
+                                    <span class="status-pill online"><span class="pulse-dot"></span> Streaming Live</span>
+                                </div>
+                            </div>
+                            <div id="live-activity-ticker-container" style="display:flex; flex-direction:column; gap:12px; max-height:220px; overflow:hidden;">
+                                <div style="color:hsl(var(--text-muted)); font-style:italic; padding:10px 0; font-size:0.85rem;">Menghubungkan ke kanal live activity...</div>
+                            </div>
+                        </div>
+
+                        <!-- Revenue Share Donut & Projection Simulator Card -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="pie-chart" style="color: hsl(var(--accent-secondary));"></i>
+                                    Pangsa MRR & Proyeksi
+                                </h3>
+                            </div>
+                            
+                            <!-- Donut Chart -->
+                            <div class="donut-container">
+                                <svg class="donut-chart-svg" width="120" height="120" viewBox="0 0 42 42">
+                                    <!-- Donut Background -->
+                                    <circle class="donut-hole" cx="21" cy="21" r="15.915" fill="none"></circle>
+                                    <circle class="donut-ring" cx="21" cy="21" r="15.915" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="4"></circle>
+                                    
+                                    <!-- Segments -->
+                                    <circle class="donut-segment" id="donut-seg-pos" cx="21" cy="21" r="15.915" stroke="hsl(var(--accent-primary))" stroke-dasharray="32.5 67.5" stroke-dashoffset="0" onclick="focusDonutSegment('pos')"></circle>
+                                    <circle class="donut-segment" id="donut-seg-hr" cx="21" cy="21" r="15.915" stroke="hsl(var(--accent-secondary))" stroke-dasharray="45.7 54.3" stroke-dashoffset="-32.5" onclick="focusDonutSegment('hr')"></circle>
+                                    <circle class="donut-segment" id="donut-seg-school" cx="21" cy="21" r="15.915" stroke="hsl(var(--color-warning))" stroke-dasharray="18.3 81.7" stroke-dashoffset="-78.2" onclick="focusDonutSegment('school')"></circle>
+                                    <circle class="donut-segment" id="donut-seg-mail" cx="21" cy="21" r="15.915" stroke="hsl(var(--color-danger))" stroke-dasharray="3.5 96.5" stroke-dashoffset="-96.5" onclick="focusDonutSegment('mail')"></circle>
+                                </svg>
+                                
+                                <div class="donut-labels">
+                                    <div class="donut-label-item" id="donut-lbl-pos" onclick="focusDonutSegment('pos')">
+                                        <span class="donut-color-indicator" style="background: hsl(var(--accent-primary));"></span>
+                                        <span>POS (32.5%)</span>
+                                    </div>
+                                    <div class="donut-label-item" id="donut-lbl-hr" onclick="focusDonutSegment('hr')">
+                                        <span class="donut-color-indicator" style="background: hsl(var(--accent-secondary));"></span>
+                                        <span>HR (45.7%)</span>
+                                    </div>
+                                    <div class="donut-label-item" id="donut-lbl-school" onclick="focusDonutSegment('school')">
+                                        <span class="donut-color-indicator" style="background: hsl(var(--color-warning));"></span>
+                                        <span>School (18.3%)</span>
+                                    </div>
+                                    <div class="donut-label-item" id="donut-lbl-mail" onclick="focusDonutSegment('mail')">
+                                        <span class="donut-color-indicator" style="background: hsl(var(--color-danger));"></span>
+                                        <span>Mail (3.5%)</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Projection Simulator Slider -->
+                            <div class="simulator-container">
+                                <div class="slider-wrapper">
+                                    <div class="slider-header">
+                                        <span style="font-weight:600; color:hsl(var(--text-secondary));">Simulasi Proyeksi Pertumbuhan</span>
+                                        <span style="font-weight:700; color:hsl(var(--accent-primary));" id="growth-rate-label">+8% / bln</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="growth-slider" min="1" max="50" value="8" oninput="updateMRRProjection(this.value)">
+                                </div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 12px; margin-top: 5px;">
+                                    <span style="font-size:0.8rem; color:hsl(var(--text-muted));">Estimasi MRR (6 bln)</span>
+                                    <span style="font-size:1.15rem; font-weight:800; color:hsl(var(--color-success));" id="projected-mrr-val">$15,630</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Server Health Check Live Grid (CPU, RAM, API Latencies) -->
+                    <div class="card" style="margin-top: 30px;">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i data-lucide="cpu" style="color: hsl(var(--accent-secondary));"></i>
+                                Server Resource & API Endpoint Health Check (Live)
+                            </h3>
+                            <div class="card-actions">
+                                <span class="status-pill online"><span class="pulse-dot"></span> System Optimal</span>
+                            </div>
+                        </div>
+                        <div class="health-card-grid">
+                            <div class="health-mini-card">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span style="font-size: 0.8rem; font-weight:600; color:hsl(var(--text-secondary));">CPU LOAD</span>
+                                    <span style="font-size:0.95rem; font-weight:700; color:hsl(var(--accent-primary));" id="cpu-health-val">24%</span>
+                                </div>
+                                <div class="progress-bar-wrap">
+                                    <div class="progress-bar-fill primary" style="width: 24%;" id="cpu-health-fill"></div>
+                                </div>
+                            </div>
+                            <div class="health-mini-card">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span style="font-size: 0.8rem; font-weight:600; color:hsl(var(--text-secondary));">RAM USAGE</span>
+                                    <span style="font-size:0.95rem; font-weight:700; color:hsl(var(--accent-secondary));" id="ram-health-val">4.2 / 16 GB</span>
+                                </div>
+                                <div class="progress-bar-wrap">
+                                    <div class="progress-bar-fill secondary" style="width: 26.25%;" id="ram-health-fill"></div>
+                                </div>
+                            </div>
+                            <div class="health-mini-card">
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span style="font-size: 0.8rem; font-weight:600; color:hsl(var(--text-secondary));">DB CONNECTIONS</span>
+                                    <span style="font-size:0.95rem; font-weight:700; color:hsl(var(--color-success));">36 / 100</span>
+                                </div>
+                                <div class="progress-bar-wrap">
+                                    <div class="progress-bar-fill success" style="width: 36%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="latency-list">
+                            <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:hsl(var(--text-muted)); margin-top: 15px; margin-bottom: 5px;">API Endpoint Latencies</div>
+                            <div class="latency-item">
+                                <span style="display:flex; align-items:center; gap:8px;"><span class="latency-dot" id="lat-dot-pos"></span>POS App API Gateway</span>
+                                <span style="font-weight:700;" id="lat-val-pos">12 ms</span>
+                            </div>
+                            <div class="latency-item">
+                                <span style="display:flex; align-items:center; gap:8px;"><span class="latency-dot" id="lat-dot-hr"></span>HR & Staff App API Gateway</span>
+                                <span style="font-weight:700;" id="lat-val-hr">18 ms</span>
+                            </div>
+                            <div class="latency-item">
+                                <span style="display:flex; align-items:center; gap:8px;"><span class="latency-dot" id="lat-dot-school"></span>EduSchool App API Gateway</span>
+                                <span style="font-weight:700;" id="lat-val-school">42 ms</span>
+                            </div>
+                            <div class="latency-item">
+                                <span style="display:flex; align-items:center; gap:8px;"><span class="latency-dot" id="lat-dot-mail"></span>Mail Automation API Gateway</span>
+                                <span style="font-weight:700;" id="lat-val-mail">15 ms</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     TAB CONTENT: SAAS DIRECTORY
+                     ========================================== -->
+                <section class="tab-content" id="content-apps">
+                    <div class="apps-grid" id="saas-apps-container">
+                        <!-- POS SaaS Card -->
+                        <div class="app-card" id="app-pos">
+                            <div class="app-card-header">
+                                <div class="app-meta">
+                                    <div class="app-logo" style="color: hsl(var(--accent-primary));">
+                                        <i data-lucide="shopping-bag"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="app-name">POS SaaS App</h4>
+                                        <span class="app-category">Aplikasi Point of Sale</span>
+                                    </div>
+                                </div>
+                                <span class="status-pill online" id="status-tag-pos"><span class="pulse-dot"></span> Online</span>
+                            </div>
+                            
+                            <p style="font-size: 0.85rem; color: hsl(var(--text-secondary)); line-height: 1.5;">
+                                Sistem kasir premium multi-outlet dengan sinkronisasi inventaris cloud dan modul pembayaran instan.
+                            </p>
+
+                            <div class="app-stats-row">
+                                <div class="app-mini-stat">
+                                    <span class="app-mini-label">Tenant</span>
+                                    <span class="app-mini-value" id="tenants-count-pos">128 Tenant</span>
+                                </div>
+                                <div class="app-mini-stat">
+                                    <span class="app-mini-label">Monthly Rev</span>
+                                    <span class="app-mini-value" id="mrr-val-pos">$3,200</span>
+                                </div>
+                            </div>
+
+                            <div class="app-card-footer">
+                                <span style="font-size: 0.8rem; color: hsl(var(--text-muted)); font-weight: 500;">Status Aplikasi</span>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <button class="icon-btn" style="width: 32px; height: 32px; border-radius: var(--border-radius-sm);" onclick="openApiConfig('POS SaaS App', 'pos_app_secret_9988ff')">
+                                        <i data-lucide="key" style="font-size: 0.9rem;"></i>
+                                    </button>
+                                    <label class="switch">
+                                        <input type="checkbox" checked onchange="toggleSaaSApp('pos', this)">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- HR SaaS Card -->
+                        <div class="app-card" id="app-hr">
+                            <div class="app-card-header">
+                                <div class="app-meta">
+                                    <div class="app-logo" style="color: hsl(var(--accent-secondary));">
+                                        <i data-lucide="users-round"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="app-name">HR & Staff SaaS</h4>
+                                        <span class="app-category">Human Resource & Payroll</span>
+                                    </div>
+                                </div>
+                                <span class="status-pill online" id="status-tag-hr"><span class="pulse-dot"></span> Online</span>
+                            </div>
+                            
+                            <p style="font-size: 0.85rem; color: hsl(var(--text-secondary)); line-height: 1.5;">
+                                Sistem manajemen SDM lengkap, pelacakan absensi berbasis geolokasi, dan penggajian otomatis.
+                            </p>
+
+                            <div class="app-stats-row">
+                                <div class="app-mini-stat">
+                                    <span class="app-mini-label">Tenant</span>
+                                    <span class="app-mini-value" id="tenants-count-hr">45 Tenant</span>
+                                </div>
+                                <div class="app-mini-stat">
+                                    <span class="app-mini-label">Monthly Rev</span>
+                                    <span class="app-mini-value" id="mrr-val-hr">$4,500</span>
+                                </div>
+                            </div>
+
+                            <div class="app-card-footer">
+                                <span style="font-size: 0.8rem; color: hsl(var(--text-muted)); font-weight: 500;">Status Aplikasi</span>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <button class="icon-btn" style="width: 32px; height: 32px; border-radius: var(--border-radius-sm);" onclick="openApiConfig('HR & Staff SaaS', 'hr_app_secret_88aa33')">
+                                        <i data-lucide="key" style="font-size: 0.9rem;"></i>
+                                    </button>
+                                    <label class="switch">
+                                        <input type="checkbox" checked onchange="toggleSaaSApp('hr', this)">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- School SaaS Card -->
+                        <div class="app-card" id="app-school">
+                            <div class="app-card-header">
+                                <div class="app-meta">
+                                    <div class="app-logo" style="color: hsl(var(--color-warning));">
+                                        <i data-lucide="graduation-cap"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="app-name">EduSchool SaaS</h4>
+                                        <span class="app-category">School & Academic Management</span>
+                                    </div>
+                                </div>
+                                <span class="status-pill maintenance" id="status-tag-school"><span class="pulse-dot"></span> Maintenance</span>
+                            </div>
+                            
+                            <p style="font-size: 0.85rem; color: hsl(var(--text-secondary)); line-height: 1.5;">
+                                Portal sekolah terintegrasi untuk siswa, guru, orang tua, e-learning, ujian online, dan modul SPP.
+                            </p>
+
+                            <div class="app-stats-row">
+                                <div class="app-mini-stat">
+                                    <span class="app-mini-label">Tenant</span>
+                                    <span class="app-mini-value" id="tenants-count-school">89 Tenant</span>
+                                </div>
+                                <div class="app-mini-stat">
+                                    <span class="app-mini-label">Monthly Rev</span>
+                                    <span class="app-mini-value" id="mrr-val-school">$1,800</span>
+                                </div>
+                            </div>
+
+                            <div class="app-card-footer">
+                                <span style="font-size: 0.8rem; color: hsl(var(--text-muted)); font-weight: 500;">Status Aplikasi</span>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <button class="icon-btn" style="width: 32px; height: 32px; border-radius: var(--border-radius-sm);" onclick="openApiConfig('EduSchool SaaS', 'edu_school_secret_44ccaa')">
+                                        <i data-lucide="key" style="font-size: 0.9rem;"></i>
+                                    </button>
+                                    <label class="switch">
+                                        <input type="checkbox" checked onchange="toggleSaaSApp('school', this)">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mail SaaS Card -->
+                        <div class="app-card" id="app-mail">
+                            <div class="app-card-header">
+                                <div class="app-meta">
+                                    <div class="app-logo" style="color: hsl(var(--color-danger));">
+                                        <i data-lucide="mail-search"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="app-name">Mail Automation SaaS</h4>
+                                        <span class="app-category">Marketing & Broadcast</span>
+                                    </div>
+                                </div>
+                                <span class="status-pill offline" id="status-tag-mail"><span class="pulse-dot"></span> Offline</span>
+                            </div>
+                            
+                            <p style="font-size: 0.85rem; color: hsl(var(--text-secondary)); line-height: 1.5;">
+                                Broadcast newsletter otomatis dengan pelacakan tingkat klik dan kampanye dinamis berbasis AI.
+                            </p>
+
+                            <div class="app-stats-row">
+                                <div class="app-mini-stat">
+                                    <span class="app-mini-label">Tenant</span>
+                                    <span class="app-mini-value" id="tenants-count-mail">12 Tenant</span>
+                                </div>
+                                <div class="app-mini-stat">
+                                    <span class="app-mini-label">Monthly Rev</span>
+                                    <span class="app-mini-value" id="mrr-val-mail">$350</span>
+                                </div>
+                            </div>
+
+                            <div class="app-card-footer">
+                                <span style="font-size: 0.8rem; color: hsl(var(--text-muted)); font-weight: 500;">Status Aplikasi</span>
+                                <div style="display: flex; align-items: center; gap: 15px;">
+                                    <button class="icon-btn" style="width: 32px; height: 32px; border-radius: var(--border-radius-sm);" onclick="openApiConfig('Mail Automation SaaS', 'mail_autom_secret_22dd11')">
+                                        <i data-lucide="key" style="font-size: 0.9rem;"></i>
+                                    </button>
+                                    <label class="switch">
+                                        <input type="checkbox" onchange="toggleSaaSApp('mail', this)">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     TAB CONTENT: TENANTS & BILLING
+                     ========================================== -->
+                <section class="tab-content" id="content-tenants">
+                    <div class="card">
+                        <div class="card-header" style="margin-bottom: 15px;">
+                            <h3 class="card-title">
+                                <i data-lucide="users" style="color: hsl(var(--accent-primary));"></i>
+                                Semua Tenant Aktif Lintas SaaS
+                            </h3>
+                            <div class="card-actions">
+                                <div class="header-search" style="width: 240px; background: hsl(var(--bg-surface-hover));">
+                                    <i data-lucide="filter"></i>
+                                    <input type="text" id="tenant-search" placeholder="Cari nama tenant..." onkeyup="filterTenantTable()">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="tenant-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tenant / Perusahaan</th>
+                                        <th>Aplikasi SaaS</th>
+                                        <th>Paket Langganan</th>
+                                        <th>Billing Bulanan</th>
+                                        <th>Uptime Status</th>
+                                        <th>Aksi Kontrol</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tenant-table-body">
+                                    <tr>
+                                        <td>
+                                            <div class="tenant-identity">
+                                                <div class="user-avatar" style="width: 34px; height: 34px; font-size: 0.8rem; border-color: hsl(var(--accent-primary));">AC</div>
+                                                <div class="tenant-name-wrap">
+                                                    <span class="tenant-name">Acme Corporation Ltd</span>
+                                                    <span class="tenant-domain">acme-corp.pos.io</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span style="font-weight:600; color:hsl(var(--accent-primary));">POS SaaS App</span></td>
+                                        <td><span class="badge-plan enterprise">Enterprise</span></td>
+                                        <td><strong style="color:hsl(var(--text-primary));">$450 / bln</strong></td>
+                                        <td><span class="status-pill online"><span class="pulse-dot"></span> Aktif</span></td>
+                                        <td>
+                                            <div style="display:flex; gap: 8px;">
+                                                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem;" onclick="impersonateTenant('Acme Corporation Ltd', 'acme-corp.pos.io')">Impersonate</button>
+                                                <button class="icon-btn" style="width:28px; height:28px;" onclick="showToast('Detail Acme Corporation Ltd dibuka', 'info')"><i data-lucide="eye" style="font-size:0.75rem;"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="tenant-identity">
+                                                <div class="user-avatar" style="width: 34px; height: 34px; font-size: 0.8rem; border-color: hsl(var(--accent-secondary));">PJ</div>
+                                                <div class="tenant-name-wrap">
+                                                    <span class="tenant-name">Pariwisata Jaya Group</span>
+                                                    <span class="tenant-domain">pariwisata.hr.io</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span style="font-weight:600; color:hsl(var(--accent-secondary));">HR & Staff SaaS</span></td>
+                                        <td><span class="badge-plan pro">Professional Plan</span></td>
+                                        <td><strong style="color:hsl(var(--text-primary));">$220 / bln</strong></td>
+                                        <td><span class="status-pill online"><span class="pulse-dot"></span> Aktif</span></td>
+                                        <td>
+                                            <div style="display:flex; gap: 8px;">
+                                                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem;" onclick="impersonateTenant('Pariwisata Jaya Group', 'pariwisata.hr.io')">Impersonate</button>
+                                                <button class="icon-btn" style="width:28px; height:28px;" onclick="showToast('Detail Pariwisata Jaya Group dibuka', 'info')"><i data-lucide="eye" style="font-size:0.75rem;"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="tenant-identity">
+                                                <div class="user-avatar" style="width: 34px; height: 34px; font-size: 0.8rem; border-color: hsl(var(--color-warning));">GS</div>
+                                                <div class="tenant-name-wrap">
+                                                    <span class="tenant-name">Global International School</span>
+                                                    <span class="tenant-domain">global-school.edu.io</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span style="font-weight:600; color:hsl(var(--color-warning));">EduSchool SaaS</span></td>
+                                        <td><span class="badge-plan pro">Professional Plan</span></td>
+                                        <td><strong style="color:hsl(var(--text-primary));">$180 / bln</strong></td>
+                                        <td><span class="status-pill maintenance"><span class="pulse-dot"></span> Maintenance</span></td>
+                                        <td>
+                                            <div style="display:flex; gap: 8px;">
+                                                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem;" onclick="impersonateTenant('Global International School', 'global-school.edu.io')">Impersonate</button>
+                                                <button class="icon-btn" style="width:28px; height:28px;" onclick="showToast('Detail Global International School dibuka', 'info')"><i data-lucide="eye" style="font-size:0.75rem;"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="tenant-identity">
+                                                <div class="user-avatar" style="width: 34px; height: 34px; font-size: 0.8rem; border-color: hsl(var(--text-muted));">TB</div>
+                                                <div class="tenant-name-wrap">
+                                                    <span class="tenant-name">Toko Baru Swalayan</span>
+                                                    <span class="tenant-domain">toko-baru.pos.io</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span style="font-weight:600; color:hsl(var(--accent-primary));">POS SaaS App</span></td>
+                                        <td><span class="badge-plan basic">Basic Plan</span></td>
+                                        <td><strong style="color:hsl(var(--text-primary));">$45 / bln</strong></td>
+                                        <td><span class="status-pill online"><span class="pulse-dot"></span> Aktif</span></td>
+                                        <td>
+                                            <div style="display:flex; gap: 8px;">
+                                                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem;" onclick="impersonateTenant('Toko Baru Swalayan', 'toko-baru.pos.io')">Impersonate</button>
+                                                <button class="icon-btn" style="width:28px; height:28px;" onclick="showToast('Detail Toko Baru Swalayan dibuka', 'info')"><i data-lucide="eye" style="font-size:0.75rem;"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="tenant-identity">
+                                                <div class="user-avatar" style="width: 34px; height: 34px; font-size: 0.8rem; border-color: hsl(var(--color-danger));">MA</div>
+                                                <div class="tenant-name-wrap">
+                                                    <span class="tenant-name">Maju Auto Agency</span>
+                                                    <span class="tenant-domain">majuauto.mail.io</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td><span style="font-weight:600; color:hsl(var(--color-danger));">Mail Automation SaaS</span></td>
+                                        <td><span class="badge-plan basic">Basic Plan</span></td>
+                                        <td><strong style="color:hsl(var(--text-primary));">$30 / bln</strong></td>
+                                        <td><span class="status-pill offline"><span class="pulse-dot"></span> Offline</span></td>
+                                        <td>
+                                            <div style="display:flex; gap: 8px;">
+                                                <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 0.75rem;" onclick="impersonateTenant('Maju Auto Agency', 'majuauto.mail.io')">Impersonate</button>
+                                                <button class="icon-btn" style="width:28px; height:28px;" onclick="showToast('Detail Maju Auto Agency dibuka', 'info')"><i data-lucide="eye" style="font-size:0.75rem;"></i></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     TAB CONTENT: SYSTEM LOGS
+                     ========================================== -->
+                <section class="tab-content" id="content-logs">
+                    <div style="display:flex; flex-direction:column; gap:20px;">
+                        
+                        <!-- Active Operational Incidents Card -->
+                        <div class="card" id="incidents-card-panel" style="margin-bottom: 5px;">
+                            <div class="card-header" style="margin-bottom:15px;">
+                                <h3 class="card-title">
+                                    <i data-lucide="shield-alert" style="color: hsl(var(--color-danger));"></i>
+                                    Pusat Resolusi Insiden Operasional (Aktif)
+                                </h3>
+                                <div class="card-actions">
+                                    <span class="status-pill warning" id="incidents-summary-pill"><span class="pulse-dot"></span> 2 Insiden Aktif</span>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="tenant-table" style="font-size:0.85rem;">
+                                    <thead>
+                                        <tr>
+                                            <th>Incident ID</th>
+                                            <th>Aplikasi SaaS</th>
+                                            <th>Detail Insiden</th>
+                                            <th>Tingkat Keparahan</th>
+                                            <th>Waktu Kejadian</th>
+                                            <th style="text-align:right;">Aksi</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="active-incidents-tbody">
+                                        <tr id="incident-row-402">
+                                            <td style="font-family:monospace; font-weight:700; color:hsl(var(--color-danger));">INC-402</td>
+                                            <td><span style="font-weight:600;">POS SaaS App</span></td>
+                                            <td>Redis Cache Connection Interrupted (pos-replica-0)</td>
+                                            <td><span class="badge-plan enterprise" style="background:rgba(255, 95, 86, 0.1); color:hsl(var(--color-danger)); border-color:rgba(255, 95, 86, 0.3);">Critical</span></td>
+                                            <td id="inc-time-402">02:24:05</td>
+                                            <td style="text-align:right;">
+                                                <button class="btn btn-primary" style="padding:4px 8px; font-size:0.75rem; background:hsl(var(--color-success)); border-color:hsl(var(--color-success));" onclick="openResolveIncidentModal('INC-402', 'POS SaaS App', 'Redis Cache Connection Interrupted (pos-replica-0)', 'Critical', '02:24:05')">Resolve</button>
+                                            </td>
+                                        </tr>
+                                        <tr id="incident-row-401">
+                                            <td style="font-family:monospace; font-weight:700; color:hsl(var(--color-warning));">INC-401</td>
+                                            <td><span style="font-weight:600;">Mail Automation SaaS</span></td>
+                                            <td>SMTP Mail Delivery Daily Threshold Warning (90% limit)</td>
+                                            <td><span class="badge-plan pro" style="background:rgba(255, 189, 46, 0.1); color:hsl(var(--color-warning)); border-color:rgba(255, 189, 46, 0.3);">Warning</span></td>
+                                            <td id="inc-time-401">02:18:12</td>
+                                            <td style="text-align:right;">
+                                                <button class="btn btn-primary" style="padding:4px 8px; font-size:0.75rem; background:hsl(var(--color-success)); border-color:hsl(var(--color-success));" onclick="openResolveIncidentModal('INC-401', 'Mail Automation SaaS', 'SMTP Mail Delivery Daily Threshold Warning (90% limit)', 'Warning', '02:18:12')">Resolve</button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>                        <div class="card" style="padding: 20px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span style="font-size:1rem; font-weight:bold; display:flex; align-items:center; gap:8px;">
+                                    <i data-lucide="cpu" style="color:hsl(var(--accent-secondary));"></i>
+                                    Sistem Stream Real-Time Logger
+                                </span>
+                                <div style="display:flex; gap:10px;">
+                                    <button class="btn btn-secondary" onclick="exportSystemLogsSimulation(this)">
+                                        <i data-lucide="download"></i> Ekspor Log
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="clearLogs()">
+                                        <i data-lucide="trash-2"></i> Bersihkan Konsol
+                                    </button>
+                                    <button class="btn btn-primary" onclick="generateSimulatedError()">
+                                        <i data-lucide="alert-octagon"></i> Buat Simulasi Error
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Terminal -->
+                        <div class="terminal">
+                            <div class="terminal-header">
+                                <div class="terminal-controls">
+                                    <span class="t-dot red"></span>
+                                    <span class="t-dot yellow"></span>
+                                    <span class="t-dot green"></span>
+                                </div>
+                                <div class="terminal-title">
+                                    <i data-lucide="terminal"></i>
+                                    console.logger@saas-gateway
+                                </div>
+                                <span style="font-size: 0.75rem; color: hsl(var(--text-muted)); font-family: monospace;">status: active</span>
+                            </div>
+                            
+                            <!-- Terminal Filters Upgrades (Phase 3) -->
+                            <div class="terminal-filter-bar">
+                                <div class="log-level-filters">
+                                    <button class="log-filter-btn active" data-level="all" onclick="filterSystemLogs('all')">Semua</button>
+                                    <button class="log-filter-btn" data-level="success" onclick="filterSystemLogs('success')">Success</button>
+                                    <button class="log-filter-btn" data-level="info" onclick="filterSystemLogs('info')">Info</button>
+                                    <button class="log-filter-btn" data-level="warning" onclick="filterSystemLogs('warning')">Warning</button>
+                                    <button class="log-filter-btn" data-level="error" onclick="filterSystemLogs('error')">Error</button>
+                                </div>
+                                <div class="terminal-search">
+                                    <i data-lucide="search" style="width:12px; height:12px;"></i>
+                                    <input type="text" id="terminal-search-input" placeholder="Cari pesan log..." onkeyup="searchSystemLogs(this.value)">
+                                </div>
+                            </div>
+                            
+                            <div class="terminal-body" id="terminal-body-console">
+                                <!-- Log lines dynamically loaded via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Resolved Operational Incidents (Archive Hub) -->
+                        <div class="card" id="incidents-archive-card-panel" style="margin-top: 10px;">
+                            <div class="card-header" style="margin-bottom:15px;">
+                                <h3 class="card-title">
+                                    <i data-lucide="archive" style="color: hsl(var(--color-success));"></i>
+                                    Arsip Riwayat Resolusi Insiden
+                                </h3>
+                                <div class="card-actions">
+                                    <span class="status-pill online"><span class="pulse-dot"></span> Audit Ready</span>
+                                </div>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="tenant-table" style="font-size:0.85rem;">
+                                    <thead>
+                                        <tr>
+                                            <th>Incident ID</th>
+                                            <th>Aplikasi SaaS</th>
+                                            <th>Detail Kejadian</th>
+                                            <th>Tingkat Keparahan</th>
+                                            <th>Penyelesaian</th>
+                                            <th>Catatan Resolusi Administrator</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="resolved-incidents-tbody">
+                                        <tr>
+                                            <td colspan="6" style="text-align:center; color:hsl(var(--text-muted)); font-style:italic; padding:20px; font-size:0.85rem;">Belum ada insiden yang diselesaikan pada sesi audit ini.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     TAB CONTENT: DEVTOOLS HUB
+                     ========================================== -->
+                <section class="tab-content" id="content-devtools">
+                    <div class="devtools-grid">
+                        
+                        <!-- Webhook Event Dispatcher Console -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="radio" style="color: hsl(var(--accent-primary));"></i>
+                                    Webhook Event Tester Console
+                                </h3>
+                                <div class="card-actions">
+                                    <span class="status-pill online"><span class="pulse-dot"></span> Ready</span>
+                                </div>
+                            </div>
+                            
+                            <div style="display:flex; flex-direction:column; gap:16px;">
+                                <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+                                    <div class="form-group">
+                                        <label class="form-label">Target Aplikasi SaaS</label>
+                                        <select class="form-input" id="webhook-target-app" onchange="updateWebhookPayloadTemplate()">
+                                            <option value="pos">POS SaaS App</option>
+                                            <option value="hr">HR & Staff SaaS</option>
+                                            <option value="school">EduSchool SaaS</option>
+                                            <option value="mail">Mail Automation SaaS</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Tipe Event Webhook</label>
+                                        <select class="form-input" id="webhook-event-type" onchange="updateWebhookPayloadTemplate()">
+                                            <option value="user.created">user.created</option>
+                                            <option value="subscription.updated">subscription.updated</option>
+                                            <option value="payment.failed">payment.failed</option>
+                                            <option value="system.alert">system.alert</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Target Webhook URL Endpoint</label>
+                                    <input type="text" class="form-input" id="webhook-target-url" value="http://localhost:3000/api/webhooks">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Payload JSON (Dapat Diedit)</label>
+                                    <textarea class="form-input json-textarea" id="webhook-json-payload" placeholder="Payload JSON event..."></textarea>
+                                </div>
+
+                                <button class="btn btn-primary" onclick="fireTestWebhook()" style="align-self:flex-start;" id="btn-fire-webhook">
+                                    <i data-lucide="send"></i> Kirim Webhook Test
+                                </button>
+
+                                <div style="margin-top:10px;">
+                                    <span style="font-size:0.8rem; font-weight:700; color:hsl(var(--text-muted)); text-transform:uppercase;">Response Output Console</span>
+                                    <div class="webhook-response-box" id="webhook-response-console">
+                                        <span style="color:hsl(var(--text-muted)); font-style:italic;">Menunggu pengiriman event...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Database Backup Hub -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="database" style="color: hsl(var(--accent-secondary));"></i>
+                                    Database Backup & Restore Hub
+                                </h3>
+                            </div>
+                            
+                            <div style="display:flex; flex-direction:column; gap:20px;">
+                                <!-- Backup Stats Grid -->
+                                <div class="backup-stats-wrapper">
+                                    <div class="backup-stat-mini">
+                                        <div class="backup-stat-label">Total Backup</div>
+                                        <div class="backup-stat-value" id="backup-total-count">4 File</div>
+                                    </div>
+                                    <div class="backup-stat-mini">
+                                        <div class="backup-stat-label">Storage Used</div>
+                                        <div class="backup-stat-value" id="backup-total-size">1.84 GB</div>
+                                    </div>
+                                    <div class="backup-stat-mini">
+                                        <div class="backup-stat-label">Target Cloud</div>
+                                        <div class="backup-stat-value" style="color:hsl(var(--accent-secondary));">AWS S3</div>
+                                    </div>
+                                </div>
+
+                                <div style="display:flex; justify-content:space-between; align-items:center;">
+                                    <span style="font-size:0.85rem; font-weight:600; color:hsl(var(--text-secondary));">Pencadangan Instan PostgreSQL</span>
+                                    <button class="btn btn-primary" id="btn-start-backup" onclick="startDatabaseBackupSimulation()">
+                                        <i data-lucide="database-backup"></i> Buat Backup Baru
+                                    </button>
+                                </div>
+
+                                <!-- Live Backup Console Output -->
+                                <div class="backup-console-progress" id="backup-console-logs">
+                                    <span style="color:hsl(var(--text-muted)); font-style:italic;">Konsol backup siap...</span>
+                                </div>
+
+                                <!-- Backup History Table -->
+                                <div style="margin-top:10px;">
+                                    <span style="font-size:0.8rem; font-weight:700; color:hsl(var(--text-muted)); text-transform:uppercase; display:block; margin-bottom:10px;">Riwayat Arsip Backup</span>
+                                    <div class="table-responsive" style="max-height: 220px; overflow-y:auto; border: 1px solid hsla(var(--border-color)); border-radius: var(--border-radius-md);">
+                                        <table class="tenant-table" style="font-size:0.8rem;">
+                                            <thead>
+                                                <tr>
+                                                    <th style="padding:10px;">Nama File Backup</th>
+                                                    <th style="padding:10px;">Ukuran</th>
+                                                    <th style="padding:10px;">Tanggal</th>
+                                                    <th style="padding:10px; text-align:right;">Aksi</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="backup-history-rows">
+                                                <tr>
+                                                    <td style="padding:10px; font-family:monospace; color:hsl(var(--text-primary));">saas_prod_backup_2026_05_24.sql</td>
+                                                    <td style="padding:10px;">482 MB</td>
+                                                    <td style="padding:10px;">24 Mei 2026</td>
+                                                    <td style="padding:10px; text-align:right; display:flex; gap:6px; justify-content:flex-end;">
+                                                        <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.7rem;" onclick="simulateRestoreBackup('saas_prod_backup_2026_05_24.sql')">Restore</button>
+                                                        <button class="icon-btn" style="width:24px; height:24px;" onclick="showToast('Mengunduh file backup...', 'success')"><i data-lucide="download" style="font-size:0.75rem;"></i></button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding:10px; font-family:monospace; color:hsl(var(--text-primary));">saas_prod_backup_2026_05_20.sql</td>
+                                                    <td style="padding:10px;">478 MB</td>
+                                                    <td style="padding:10px;">20 Mei 2026</td>
+                                                    <td style="padding:10px; text-align:right; display:flex; gap:6px; justify-content:flex-end;">
+                                                        <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.7rem;" onclick="simulateRestoreBackup('saas_prod_backup_2026_05_20.sql')">Restore</button>
+                                                        <button class="icon-btn" style="width:24px; height:24px;" onclick="showToast('Mengunduh file backup...', 'success')"><i data-lucide="download" style="font-size:0.75rem;"></i></button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding:10px; font-family:monospace; color:hsl(var(--text-primary));">saas_prod_backup_2026_05_15.sql</td>
+                                                    <td style="padding:10px;">465 MB</td>
+                                                    <td style="padding:10px;">15 Mei 2026</td>
+                                                    <td style="padding:10px; text-align:right; display:flex; gap:6px; justify-content:flex-end;">
+                                                        <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.7rem;" onclick="simulateRestoreBackup('saas_prod_backup_2026_05_15.sql')">Restore</button>
+                                                        <button class="icon-btn" style="width:24px; height:24px;" onclick="showToast('Mengunduh file backup...', 'success')"><i data-lucide="download" style="font-size:0.75rem;"></i></button>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="padding:10px; font-family:monospace; color:hsl(var(--text-primary));">saas_prod_backup_2026_05_10.sql</td>
+                                                    <td style="padding:10px;">459 MB</td>
+                                                    <td style="padding:10px;">10 Mei 2026</td>
+                                                    <td style="padding:10px; text-align:right; display:flex; gap:6px; justify-content:flex-end;">
+                                                        <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.7rem;" onclick="simulateRestoreBackup('saas_prod_backup_2026_05_10.sql')">Restore</button>
+                                                        <button class="icon-btn" style="width:24px; height:24px;" onclick="showToast('Mengunduh file backup...', 'success')"><i data-lucide="download" style="font-size:0.75rem;"></i></button>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ==========================================
+                     TAB CONTENT: GLOBAL SETTINGS
+                     ========================================== -->
+                <section class="tab-content" id="content-settings">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="shield-check" style="color: hsl(var(--accent-primary));"></i>
+                                    Keamanan Gateway & Kunci API
+                                </h3>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:20px;">
+                                <div class="form-group">
+                                    <label class="form-label">Global Secret Gateway JWT</label>
+                                    <div style="display:flex; gap: 10px;">
+                                        <input type="password" class="form-input" style="flex-grow:1;" value="saas_central_jwt_super_secret_key_2026_prod" readonly id="jwt-secret">
+                                        <button class="btn btn-secondary" onclick="copyToClipboard('jwt-secret')"><i data-lucide="copy"></i></button>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Webhook API Endpoint (Global Handler)</label>
+                                    <input type="text" class="form-input" value="https://api.saascentral.io/v1/webhooks/incoming">
+                                </div>
+                                <button class="btn btn-primary" onclick="showToast('Konfigurasi Keamanan Berhasil Disimpan!', 'success')" style="align-self: flex-start;">Simpan Pengaturan</button>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">
+                                    <i data-lucide="sliders" style="color: hsl(var(--accent-secondary));"></i>
+                                    Batas Resource Limit
+                                </h3>
+                            </div>
+                            <div style="display:flex; flex-direction:column; gap:20px;">
+                                <div class="form-group">
+                                    <label class="form-label">Batas Tenant per Aplikasi SaaS</label>
+                                    <input type="number" class="form-input" value="500">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Sesi Timeout API Request (ms)</label>
+                                    <input type="number" class="form-input" value="5000">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Max File Upload Tenant (MB)</label>
+                                    <input type="number" class="form-input" value="25">
+                                </div>
+                                <button class="btn btn-primary" onclick="showToast('Resource limit berhasil disesuaikan!', 'success')" style="align-self: flex-start;">Terapkan Limit</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MODALS (Quick API Config)
+         ========================================== -->
+    <div class="modal-overlay" id="api-modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 style="display:flex; align-items:center; gap:10px;">
+                    <i data-lucide="key" style="color:hsl(var(--accent-primary));"></i>
+                    Konfigurasi Kunci API
+                </h3>
+                <span onclick="closeModal('api-modal-overlay')" style="cursor:pointer; color:hsl(var(--text-muted)); font-size:1.5rem;"><i data-lucide="x"></i></span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Nama Aplikasi SaaS</label>
+                    <input type="text" class="form-input" id="api-modal-appname" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">API Access Secret Key (Private)</label>
+                    <div style="display:flex; gap:10px;">
+                        <input type="password" class="form-input" style="flex-grow:1;" id="api-modal-secret" readonly>
+                        <button class="btn btn-secondary" onclick="copyToClipboard('api-modal-secret')"><i data-lucide="copy"></i></button>
+                    </div>
+                </div>
+                <p style="font-size:0.8rem; color:hsl(var(--text-muted)); line-height:1.4;">
+                    *Jangan bagikan Access Secret Key ini kepada pihak eksternal. Kunci API ini memberikan kontrol administrasi penuh atas database tenant.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('api-modal-overlay')">Tutup</button>
+                <button class="btn btn-primary" onclick="regenerateSaaSSecret()">Regenerate Key</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INCIDENT RESOLUTION MODAL (PHASE 4) -->
+    <div class="modal-overlay" id="incident-modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 style="display:flex; align-items:center; gap:10px;">
+                    <i data-lucide="shield-alert" id="incident-modal-icon" style="color:hsl(var(--color-danger));"></i>
+                    Resolusi Insiden: <span id="incident-modal-id">INC-402</span>
+                </h3>
+                <span onclick="closeModal('incident-modal-overlay')" style="cursor:pointer; color:hsl(var(--text-muted)); font-size:1.5rem;"><i data-lucide="x"></i></span>
+            </div>
+            <div class="modal-body">
+                <div class="drawer-detail-card" style="margin-bottom:15px; gap:8px; background:hsl(var(--bg-base)); border:1px solid hsla(var(--border-color));">
+                    <div class="detail-row">
+                        <span class="detail-label">Aplikasi SaaS</span>
+                        <span class="detail-value" id="incident-modal-app">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Tingkat Keparahan</span>
+                        <span class="detail-value" id="incident-modal-severity">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Deskripsi Insiden</span>
+                        <span class="detail-value" id="incident-modal-desc" style="color:hsl(var(--text-primary)); font-weight:600;">-</span>
+                    </div>
+                </div>
+                
+                <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:hsl(var(--text-muted)); margin-bottom:8px;">Timeline Kejadian Insiden</div>
+                <div class="backup-console-progress" style="min-height:100px; max-height:140px; margin-bottom:15px;" id="incident-modal-timeline">
+                    <!-- Dynamic timeline events -->
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Catatan Resolusi Administrator</label>
+                    <input type="text" class="form-input" id="incident-resolution-note" value="Connection re-established. Containers restarted automatically by orchestrator. Checks validation complete.">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('incident-modal-overlay')">Batal</button>
+                <button class="btn btn-primary" onclick="confirmResolveIncident()" style="background:hsl(var(--color-success)); border-color:hsl(var(--color-success));">Selesaikan Insiden</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD NEW SAAS APP MODAL -->
+    <div class="modal-overlay" id="add-app-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 style="display:flex; align-items:center; gap:10px;">
+                    <i data-lucide="server" style="color:hsl(var(--accent-primary));"></i>
+                    Tambah Aplikasi SaaS Baru
+                </h3>
+                <span onclick="closeModal('add-app-modal')" style="cursor:pointer; color:hsl(var(--text-muted)); font-size:1.5rem;"><i data-lucide="x"></i></span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Nama Aplikasi SaaS</label>
+                    <input type="text" class="form-input" id="new-app-name" placeholder="Misalnya: HR Plus SaaS">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Kategori / Deskripsi Ringkas</label>
+                    <input type="text" class="form-input" id="new-app-desc" placeholder="Misalnya: Human Resource Management System">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Estimasi Harga Langganan (Basic / bln)</label>
+                    <input type="number" class="form-input" id="new-app-price" placeholder="45">
+                </div>
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                    <div class="form-group">
+                        <label class="form-label">Pilih Ikon Aplikasi</label>
+                        <select class="form-input" id="new-app-icon">
+                            <option value="shopping-bag">Shopping Bag</option>
+                            <option value="users-round">Users Round</option>
+                            <option value="graduation-cap">Graduation Cap</option>
+                            <option value="mail-search">Mail Search</option>
+                            <option value="database">Database</option>
+                            <option value="shield">Shield</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Pilih Aksen Warna</label>
+                        <select class="form-input" id="new-app-color">
+                            <option value="emerald">Emerald Lime</option>
+                            <option value="sky">Sky Blue</option>
+                            <option value="pink">Hot Pink</option>
+                            <option value="orange">Orange Sun</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal('add-app-modal')">Batal</button>
+                <button class="btn btn-primary" onclick="createNewSaaSApp()">Tambahkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TENANT CONTROL SLIDE DRAWER (PHASE 2)
+         ========================================== -->
+    <div class="drawer-overlay" id="drawer-overlay" onclick="closeTenantDrawer()"></div>
+    <div class="slide-drawer" id="tenant-drawer">
+        <div class="drawer-header">
+            <h3 style="display:flex; align-items:center; gap:10px; font-size: 1.2rem;">
+                <i data-lucide="user-cog" style="color:hsl(var(--accent-primary));"></i>
+                Detail Kontrol Tenant
+            </h3>
+            <span onclick="closeTenantDrawer()" style="cursor:pointer; color:hsl(var(--text-muted));"><i data-lucide="x"></i></span>
+        </div>
+        <div class="drawer-body">
+            <div>
+                <div class="drawer-section-title">Informasi Utama</div>
+                <div class="drawer-detail-card">
+                    <div class="detail-row">
+                        <span class="detail-label">Nama Tenant</span>
+                        <span class="detail-value" id="drawer-tenant-name">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Domain</span>
+                        <span class="detail-value" id="drawer-tenant-domain" style="color:hsl(var(--accent-secondary));">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Aplikasi SaaS</span>
+                        <span class="detail-value" id="drawer-tenant-app" style="font-weight: 700;">-</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Uptime Status</span>
+                        <span class="detail-value" id="drawer-tenant-status">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="drawer-section-title">Konfigurasi Lisensi & Tagihan</div>
+                <div class="drawer-detail-card" style="gap:15px;">
+                    <div class="form-group">
+                        <label class="form-label">Paket Langganan</label>
+                        <select class="form-input" id="drawer-tenant-plan" onchange="changeTenantPlan(this.value)">
+                            <option value="basic">Basic Plan</option>
+                            <option value="pro">Professional Plan</option>
+                            <option value="enterprise">Enterprise</option>
+                        </select>
+                    </div>
+                    <div class="detail-row" style="margin-top:5px;">
+                        <span class="detail-label">Billing Bulanan</span>
+                        <span class="detail-value" id="drawer-tenant-billing" style="font-size:1.1rem; color:hsl(var(--color-success));">$0 / bln</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="drawer-section-title">Tindakan Administratif</div>
+                <div style="display:flex; flex-direction:column; gap:12px;">
+                    <button class="btn btn-secondary" style="width:100%; justify-content:center;" id="drawer-impersonate-btn">
+                        <i data-lucide="log-in"></i> Impersonate Akun
+                    </button>
+                    <button class="btn btn-primary" style="width:100%; justify-content:center; background:hsl(var(--color-danger)); border-color:hsl(var(--color-danger));" id="drawer-suspend-btn">
+                        <i data-lucide="shield-alert"></i> Tangguhkan Akun Tenant
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SPOTLIGHT COMMAND CENTER MODAL (Ctrl+K)
+         ========================================== -->
+    <div class="spotlight-overlay" id="spotlight-overlay" onclick="closeSpotlightSearch()">
+        <div class="spotlight-modal" onclick="event.stopPropagation()">
+            <div class="spotlight-search-header">
+                <i data-lucide="search" style="width: 24px; height: 24px;"></i>
+                <input type="text" class="spotlight-input" id="spotlight-input" placeholder="Cari tenant, log, insiden, atau tab..." onkeyup="handleSpotlightSearch(event)">
+            </div>
+            <div class="spotlight-search-body" id="spotlight-results-container">
+                <div style="text-align: center; padding: 30px; color: hsl(var(--text-muted)); font-style: italic;">
+                    Ketik kata kunci pencarian (misal: "Acme", "INC-402", "POS", "log")...
+                </div>
+            </div>
+            <div class="spotlight-footer">
+                <div>Gunakan <span class="spotlight-key">↑</span> <span class="spotlight-key">↓</span> untuk menavigasi, <span class="spotlight-key">Enter</span> untuk memilih</div>
+                <div class="spotlight-footer-keys">
+                    <span>Tutup: <span class="spotlight-key">Esc</span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TOAST NOTIFICATION SYSTEM
+         ========================================== -->
+    <div class="toast-container" id="toast-container"></div>
+
+
+    <!-- ==========================================
+         FRONTEND INTERACTION LOGIC (VANILLA JS)
+         ========================================== -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ==========================================================================
+        // UPGRADE: TELEMETRY CHART INTERACTIVE SYSTEM (PHASE 2)
+        // ==========================================================================
+        const telemetryData = {
+            all: {
+                label: "Semua Aplikasi",
+                color: "hsl(var(--accent-primary))",
+                colorGlow: "hsla(var(--accent-primary), 0.3)",
+                colorDot: "hsl(var(--accent-secondary))",
+                strokeGlow: "drop-shadow(0px 4px 8px hsla(var(--accent-primary), 0.5))",
+                mrr: [4500, 5200, 6800, 7400, 8900, 9850],
+                tenants: [150, 172, 202, 218, 252, 274],
+                yCoords: [160, 140, 100, 90, 60, 40],
+                yCtrl: 130
+            },
+            pos: {
+                label: "POS SaaS App",
+                color: "hsl(var(--accent-emerald))",
+                colorGlow: "hsla(var(--accent-emerald), 0.3)",
+                colorDot: "hsl(var(--accent-emerald))",
+                strokeGlow: "drop-shadow(0px 4px 8px hsla(var(--accent-emerald), 0.5))",
+                mrr: [1200, 1600, 2100, 2400, 2900, 3200],
+                tenants: [48, 62, 85, 96, 114, 128],
+                yCoords: [170, 160, 140, 130, 110, 100],
+                yCtrl: 165
+            },
+            hr: {
+                label: "HR & Staff SaaS",
+                color: "hsl(var(--accent-secondary))",
+                colorGlow: "hsla(var(--accent-secondary), 0.3)",
+                colorDot: "hsl(var(--accent-secondary))",
+                strokeGlow: "drop-shadow(0px 4px 8px hsla(var(--accent-secondary), 0.5))",
+                mrr: [2000, 2200, 3100, 3300, 4100, 4500],
+                tenants: [20, 24, 32, 35, 40, 45],
+                yCoords: [150, 145, 120, 115, 95, 80],
+                yCtrl: 148
+            },
+            school: {
+                label: "EduSchool SaaS",
+                color: "hsl(var(--color-warning))",
+                colorGlow: "hsla(var(--color-warning), 0.3)",
+                colorDot: "hsl(var(--color-warning))",
+                strokeGlow: "drop-shadow(0px 4px 8px hsla(var(--color-warning), 0.5))",
+                mrr: [1100, 1200, 1400, 1500, 1700, 1800],
+                tenants: [70, 75, 80, 82, 86, 89],
+                yCoords: [175, 172, 165, 162, 155, 150],
+                yCtrl: 173
+            },
+            mail: {
+                label: "Mail Automation SaaS",
+                color: "hsl(var(--color-danger))",
+                colorGlow: "hsla(var(--color-danger), 0.3)",
+                colorDot: "hsl(var(--color-danger))",
+                strokeGlow: "drop-shadow(0px 4px 8px hsla(var(--color-danger), 0.5))",
+                mrr: [200, 200, 200, 200, 200, 350],
+                tenants: [10, 10, 10, 10, 10, 12],
+                yCoords: [180, 180, 180, 180, 180, 178],
+                yCtrl: 180
+            }
+        };
+
+        let currentActiveChartApp = 'all';
+
+        function filterTelemetryChart(appId) {
+            currentActiveChartApp = appId;
+            
+            // Toggle active classes on legend buttons
+            document.querySelectorAll('.chart-legend-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.getElementById(`chart-btn-${appId}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            const app = telemetryData[appId];
+            
+            // Update line and glow paths
+            const linePath = document.getElementById('telemetry-line-path');
+            const glowPath = document.getElementById('telemetry-glow-path');
+            const glowGradStart = document.getElementById('glow-grad-start');
+
+            if (linePath && glowPath) {
+                const y = app.yCoords;
+                const newLineD = `M 50 ${y[0]} Q 100 ${app.yCtrl} 150 ${y[1]} T 250 ${y[2]} T 350 ${y[3]} T 450 ${y[4]} T 550 ${y[5]}`;
+                const newGlowD = `M 50 180 L 50 ${y[0]} Q 100 ${app.yCtrl} 150 ${y[1]} T 250 ${y[2]} T 350 ${y[3]} T 450 ${y[4]} T 550 ${y[5]} L 550 180 Z`;
+
+                linePath.setAttribute('d', newLineD);
+                linePath.style.stroke = app.color;
+                linePath.style.filter = app.strokeGlow;
+
+                glowPath.setAttribute('d', newGlowD);
+                if (glowGradStart) glowGradStart.setAttribute('stop-color', app.color);
+            }
+
+            // Update circles coordinates, hover color, etc.
+            for (let i = 0; i < 6; i++) {
+                const dot = document.getElementById(`telemetry-dot-${i}`);
+                if (dot) {
+                    dot.setAttribute('cy', app.yCoords[i]);
+                    dot.setAttribute('fill', app.colorDot);
+                }
+            }
+            
+            showToast(`Menampilkan tren data telemetri untuk ${app.label}!`, 'info');
+        }
+
+        // Tooltip hover triggers
+        function showTelemetryTooltip(index, element, event) {
+            const tooltip = document.getElementById('chart-tooltip');
+            if (!tooltip) return;
+
+            const months = ["Januari", "Februari", "Maret", "April", "Mei", "Juni"];
+            const app = telemetryData[currentActiveChartApp];
+
+            // Increase dot radius on hover
+            element.setAttribute('r', '7');
+
+            tooltip.innerHTML = `
+                <div class="chart-tooltip-title">${months[index]} 2026</div>
+                <div class="chart-tooltip-row">
+                    <span class="detail-label">Pendapatan:</span>
+                    <span class="detail-value" style="color:hsl(var(--color-success)); font-weight:700;">$${app.mrr[index].toLocaleString()}</span>
+                </div>
+                <div class="chart-tooltip-row">
+                    <span class="detail-label">Tenants:</span>
+                    <span class="detail-value" style="color:hsl(var(--accent-secondary)); font-weight:700;">${app.tenants[index]}</span>
+                </div>
+            `;
+
+            // Position tooltip
+            const rect = element.getBoundingClientRect();
+            const parentRect = element.parentElement.getBoundingClientRect();
+            
+            // Calculate coordinates relative to the relative container
+            const x = rect.left - parentRect.left + (rect.width / 2);
+            const y = rect.top - parentRect.top;
+
+            tooltip.style.left = `${x}px`;
+            tooltip.style.top = `${y}px`;
+            tooltip.classList.add('active');
+        }
+
+        function hideTelemetryTooltip() {
+            const tooltip = document.getElementById('chart-tooltip');
+            if (tooltip) tooltip.classList.remove('active');
+
+            // Reset all dot sizes
+            for (let i = 0; i < 6; i++) {
+                const dot = document.getElementById(`telemetry-dot-${i}`);
+                if (dot) dot.setAttribute('r', '4.5');
+            }
+        }
+
+        // Initialize dynamic components (Phase 2, 3 & 4)
+        bindTenantRowEvents();
+        startServerResourceMonitoring();
+        updateMRRProjection(8);
+        updateWebhookPayloadTemplate();
+        startLiveActivityFeedSimulator();
+
+        // 1. Navigation Tab Switching
+        const menuItems = document.querySelectorAll('.sidebar-menu .menu-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        const headings = {
+            dashboard: { title: "SaaS Control Dashboard", sub: "Pantau seluruh metrik produk SaaS Anda secara real-time." },
+            apps: { title: "SaaS App Directory", sub: "Kelola status online, lisensi, dan private endpoint aplikasi." },
+            tenants: { title: "Tenants & Subscription Management", sub: "Kelola data tenant aktif, tagihan, dan langganan bulanan." },
+            logs: { title: "Live System Event Logs", sub: "Aliran log kejadian real-time dari seluruh gerbang aplikasi." },
+            devtools: { title: "Developer Utilities Hub", sub: "Konsol pengujian webhook event dan orkestrator cadangan database." },
+            settings: { title: "Global Configuration", sub: "Konfigurasi tingkat tinggi untuk portal admin dan pembatasan limit." }
+        };
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                // Remove active class from all menu items
+                menuItems.forEach(mi => mi.classList.remove('active'));
+                // Add active class to clicked item
+                item.classList.add('active');
+                
+                const tabId = item.getAttribute('data-tab');
+                
+                // Hide all tabs
+                tabContents.forEach(content => content.classList.remove('active'));
+                // Show current tab
+                document.getElementById(`content-${tabId}`).classList.add('active');
+                
+                // Update headers & subtitles
+                document.getElementById('tab-heading').textContent = headings[tabId].title;
+                document.getElementById('tab-subheading').textContent = headings[tabId].sub;
+
+                // Adjust page actions dynamically
+                const actionBtn = document.getElementById('page-action-container');
+                if (tabId === 'apps') {
+                    actionBtn.style.display = 'block';
+                } else {
+                    actionBtn.style.display = 'none';
+                }
+            });
+        });
+
+        // Hide app actions button initially
+        document.getElementById('page-action-container').style.display = 'none';
+
+        // 2. Responsive Mobile Sidebar
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        // 3. Impersonate Tenant Simulation
+        function impersonateTenant(company, domain) {
+            showToast(`Mengalihkan sesi. Membuka dasbor tenant ${company} (${domain})...`, 'info');
+            setTimeout(() => {
+                window.open(`https://${domain}/admin-impersonate?token=saas_adm_99_jwt_sec_mock`, '_blank');
+            }, 1500);
+        }
+
+        // ==========================================================================
+        // ADVANCED PHASING ACTIONS (PHASE 2)
+        // ==========================================================================
+        
+        // Donut Segment Focusing
+        function focusDonutSegment(appId) {
+            document.querySelectorAll('.donut-label-item').forEach(item => item.classList.remove('active'));
+            document.querySelectorAll('.donut-segment').forEach(seg => {
+                seg.style.strokeWidth = "14";
+                seg.style.filter = "none";
+            });
+
+            if (appId) {
+                const label = document.getElementById(`donut-lbl-${appId}`);
+                if (label) label.classList.add('active');
+
+                const segment = document.getElementById(`donut-seg-${appId}`);
+                if (segment) {
+                    segment.style.strokeWidth = "18";
+                    const color = segment.getAttribute('stroke');
+                    segment.style.filter = `drop-shadow(0px 0px 8px ${color})`;
+                }
+                
+                let pct = "0%";
+                let mrr = "$0";
+                if (appId === 'pos') { pct = "32.5%"; mrr = "$3,200"; }
+                if (appId === 'hr') { pct = "45.7%"; mrr = "$4,500"; }
+                if (appId === 'school') { pct = "18.3%"; mrr = "$1,800"; }
+                if (appId === 'mail') { pct = "3.5%"; mrr = "$350"; }
+                
+                showToast(`SaaS ${appId.toUpperCase()} menyumbang ${pct} (${mrr}) dari total MRR!`, 'info');
+            }
+        }
+
+        // MRR Growth Projection Simulator
+        function updateMRRProjection(growthRate) {
+            const labelEl = document.getElementById('growth-rate-label');
+            if (labelEl) labelEl.textContent = `+${growthRate}% / bln`;
+            
+            const mrrValEl = document.getElementById('mrr-val');
+            if (mrrValEl) {
+                const currentMRR = parseFloat(mrrValEl.textContent.replace('$', '').replace(',', ''));
+                const projected = currentMRR * Math.pow(1 + (growthRate / 100), 6);
+                const projectedEl = document.getElementById('projected-mrr-val');
+                if (projectedEl) projectedEl.textContent = `$${Math.round(projected).toLocaleString()}`;
+            }
+        }
+
+        // Global MRR Calculator (Sums up all active rows in real-time)
+        function recalculateGlobalMRR() {
+            const rows = document.querySelectorAll('#tenant-table-body tr');
+            let totalMRR = 0;
+            let totalActiveTenants = 0;
+
+            rows.forEach(row => {
+                const statusCell = row.cells[4];
+                const statusText = statusCell ? statusCell.textContent.trim() : '';
+                const billingCell = row.cells[3];
+                const billingText = billingCell ? billingCell.textContent.trim() : '';
+                const price = parseInt(billingText.replace('$', '').replace('/ bln', '').trim()) || 0;
+                
+                if (statusText !== 'Offline' && statusText.indexOf('Ditangguhkan') === -1) {
+                    totalMRR += price;
+                    totalActiveTenants++;
+                }
+            });
+
+            const mrrValEl = document.getElementById('mrr-val');
+            if (mrrValEl) mrrValEl.textContent = `$${totalMRR.toLocaleString()}`;
+            
+            const tenantValEl = document.getElementById('tenant-val');
+            if (tenantValEl) tenantValEl.textContent = totalActiveTenants;
+
+            const sliderEl = document.getElementById('growth-slider');
+            if (sliderEl) {
+                const sliderVal = sliderEl.value;
+                updateMRRProjection(sliderVal);
+            }
+            
+            // Recompute share segments
+            let posMRR = 0, hrMRR = 0, schoolMRR = 0, mailMRR = 0;
+            rows.forEach(row => {
+                const appCell = row.cells[1];
+                const app = appCell ? appCell.textContent.trim() : '';
+                const billingCell = row.cells[3];
+                const price = parseInt(billingCell.textContent.replace('$', '').replace('/ bln', '').trim()) || 0;
+                const statusCell = row.cells[4];
+                const statusText = statusCell ? statusCell.textContent.trim() : '';
+                
+                if (statusText !== 'Offline' && statusText.indexOf('Ditangguhkan') === -1) {
+                    if (app.includes('POS')) posMRR += price;
+                    else if (app.includes('HR')) hrMRR += price;
+                    else if (app.includes('School')) schoolMRR += price;
+                    else if (app.includes('Mail')) mailMRR += price;
+                }
+            });
+
+            const totalCalculated = posMRR + hrMRR + schoolMRR + mailMRR;
+            if (totalCalculated > 0) {
+                const posPct = (posMRR / totalCalculated * 100).toFixed(1);
+                const hrPct = (hrMRR / totalCalculated * 100).toFixed(1);
+                const schoolPct = (schoolMRR / totalCalculated * 100).toFixed(1);
+                const mailPct = (mailMRR / totalCalculated * 100).toFixed(1);
+
+                const posSeg = document.getElementById('donut-seg-pos');
+                const hrSeg = document.getElementById('donut-seg-hr');
+                const schoolSeg = document.getElementById('donut-seg-school');
+                const mailSeg = document.getElementById('donut-seg-mail');
+
+                if (posSeg && hrSeg && schoolSeg && mailSeg) {
+                    posSeg.setAttribute('stroke-dasharray', `${posPct} ${100 - posPct}`);
+                    
+                    let offset = parseFloat(posPct);
+                    hrSeg.setAttribute('stroke-dasharray', `${hrPct} ${100 - hrPct}`);
+                    hrSeg.setAttribute('stroke-dashoffset', `-${offset}`);
+                    
+                    offset += parseFloat(hrPct);
+                    schoolSeg.setAttribute('stroke-dasharray', `${schoolPct} ${100 - schoolPct}`);
+                    schoolSeg.setAttribute('stroke-dashoffset', `-${offset}`);
+                    
+                    offset += parseFloat(schoolPct);
+                    mailSeg.setAttribute('stroke-dasharray', `${mailPct} ${100 - mailPct}`);
+                    mailSeg.setAttribute('stroke-dashoffset', `-${offset}`);
+                }
+
+                const lblPos = document.querySelector('#donut-lbl-pos span:last-child');
+                const lblHr = document.querySelector('#donut-lbl-hr span:last-child');
+                const lblSchool = document.querySelector('#donut-lbl-school span:last-child');
+                const lblMail = document.querySelector('#donut-lbl-mail span:last-child');
+
+                if (lblPos) lblPos.textContent = `POS (${posPct}%)`;
+                if (lblHr) lblHr.textContent = `HR (${hrPct}%)`;
+                if (lblSchool) lblSchool.textContent = `School (${schoolPct}%)`;
+                if (lblMail) lblMail.textContent = `Mail (${mailPct}%)`;
+            }
+        }
+
+        // Slide Drawer Controllers
+        let activeTenantRow = null;
+
+        function openTenantDrawer(row) {
+            activeTenantRow = row;
+            const name = row.querySelector('.tenant-name').textContent.trim();
+            const domain = row.querySelector('.tenant-domain').textContent.trim();
+            const app = row.cells[1].textContent.trim();
+            const plan = row.querySelector('.badge-plan').textContent.trim().toLowerCase();
+            const billing = row.cells[3].textContent.trim();
+            const status = row.cells[4].textContent.trim();
+
+            document.getElementById('drawer-tenant-name').textContent = name;
+            document.getElementById('drawer-tenant-domain').textContent = domain;
+            document.getElementById('drawer-tenant-app').textContent = app;
+            
+            const statusElement = document.getElementById('drawer-tenant-status');
+            statusElement.className = status.includes('Aktif') ? 'status-pill online' 
+                                    : status.includes('Maintenance') ? 'status-pill maintenance' 
+                                    : 'status-pill offline';
+            statusElement.innerHTML = `<span class="pulse-dot"></span> ${status}`;
+
+            const planSelect = document.getElementById('drawer-tenant-plan');
+            if (plan.includes('enterprise')) planSelect.value = 'enterprise';
+            else if (plan.includes('pro')) planSelect.value = 'pro';
+            else planSelect.value = 'basic';
+
+            document.getElementById('drawer-tenant-billing').textContent = billing;
+
+            const suspendBtn = document.getElementById('drawer-suspend-btn');
+            const impersonateBtn = document.getElementById('drawer-impersonate-btn');
+
+            if (status.includes('Ditangguhkan')) {
+                suspendBtn.textContent = 'Reaktifkan Tenant';
+                suspendBtn.style.background = 'hsl(var(--color-success))';
+                suspendBtn.style.borderColor = 'hsl(var(--color-success))';
+                impersonateBtn.disabled = true;
+                impersonateBtn.style.opacity = '0.5';
+                impersonateBtn.style.pointerEvents = 'none';
+            } else {
+                suspendBtn.textContent = 'Tangguhkan Akun Tenant';
+                suspendBtn.style.background = 'hsl(var(--color-danger))';
+                suspendBtn.style.borderColor = 'hsl(var(--color-danger))';
+                impersonateBtn.disabled = false;
+                impersonateBtn.style.opacity = '1';
+                impersonateBtn.style.pointerEvents = 'all';
+            }
+
+            impersonateBtn.onclick = () => impersonateTenant(name, domain);
+            suspendBtn.onclick = () => toggleSuspendTenant(name, domain, status.includes('Ditangguhkan'));
+
+            document.getElementById('drawer-overlay').classList.add('active');
+            document.getElementById('tenant-drawer').classList.add('active');
+        }
+
+        function closeTenantDrawer() {
+            const overlay = document.getElementById('drawer-overlay');
+            const drawer = document.getElementById('tenant-drawer');
+            if (overlay && drawer) {
+                overlay.classList.remove('active');
+                drawer.classList.remove('active');
+            }
+            activeTenantRow = null;
+        }
+
+        function changeTenantPlan(newPlan) {
+            if (!activeTenantRow) return;
+
+            const badge = activeTenantRow.querySelector('.badge-plan');
+            const billingCell = activeTenantRow.cells[3];
+            let price = 45;
+            let label = "Basic Plan";
+            let badgeClass = "badge-plan basic";
+
+            if (newPlan === 'enterprise') {
+                price = 450;
+                label = "Enterprise";
+                badgeClass = "badge-plan enterprise";
+            } else if (newPlan === 'pro') {
+                price = 220;
+                label = "Professional Plan";
+                badgeClass = "badge-plan pro";
+            }
+
+            if (badge && billingCell) {
+                badge.textContent = label;
+                badge.className = badgeClass;
+                billingCell.innerHTML = `<strong style="color:hsl(var(--text-primary));">$${price} / bln</strong>`;
+            }
+            
+            const bText = document.getElementById('drawer-tenant-billing');
+            if (bText) bText.textContent = `$${price} / bln`;
+
+            recalculateGlobalMRR();
+
+            showToast(`Paket langganan untuk ${document.getElementById('drawer-tenant-name').textContent} diperbarui ke ${label}!`, 'success');
+            addLog('info', 'BILLING', `Subscription plan modified for tenant: ${document.getElementById('drawer-tenant-name').textContent} -> ${label} ($${price}/mo).`);
+        }
+
+        function toggleSuspendTenant(name, domain, isCurrentlySuspended) {
+            if (!activeTenantRow) return;
+
+            const statusCell = activeTenantRow.cells[4];
+            const suspendBtn = document.getElementById('drawer-suspend-btn');
+            const impersonateBtn = document.getElementById('drawer-impersonate-btn');
+            const statusElement = document.getElementById('drawer-tenant-status');
+
+            if (isCurrentlySuspended) {
+                if (statusCell) statusCell.innerHTML = `<span class="status-pill online"><span class="pulse-dot"></span> Aktif</span>`;
+                if (statusElement) {
+                    statusElement.className = "status-pill online";
+                    statusElement.innerHTML = `<span class="pulse-dot"></span> Aktif`;
+                }
+                
+                if (suspendBtn && impersonateBtn) {
+                    suspendBtn.textContent = 'Tangguhkan Akun Tenant';
+                    suspendBtn.style.background = 'hsl(var(--color-danger))';
+                    suspendBtn.style.borderColor = 'hsl(var(--color-danger))';
+                    impersonateBtn.disabled = false;
+                    impersonateBtn.style.opacity = '1';
+                    impersonateBtn.style.pointerEvents = 'all';
+                }
+
+                recalculateGlobalMRR();
+                
+                showToast(`Akun tenant ${name} diaktifkan kembali!`, 'success');
+                addLog('success', 'SECURITY', `Access restored for tenant: ${name} (${domain}) by administrator.`);
+            } else {
+                if (statusCell) statusCell.innerHTML = `<span class="status-pill offline"><span class="pulse-dot"></span> Ditangguhkan</span>`;
+                if (statusElement) {
+                    statusElement.className = "status-pill offline";
+                    statusElement.innerHTML = `<span class="pulse-dot"></span> Ditangguhkan`;
+                }
+                
+                if (suspendBtn && impersonateBtn) {
+                    suspendBtn.textContent = 'Reaktifkan Tenant';
+                    suspendBtn.style.background = 'hsl(var(--color-success))';
+                    suspendBtn.style.borderColor = 'hsl(var(--color-success))';
+                    impersonateBtn.disabled = true;
+                    impersonateBtn.style.opacity = '0.5';
+                    impersonateBtn.style.pointerEvents = 'none';
+                }
+
+                recalculateGlobalMRR();
+
+                showToast(`Akun tenant ${name} telah ditangguhkan!`, 'warning');
+                addLog('error', 'SECURITY', `Access SUSPENDED for tenant: ${name} (${domain}) due to policy breach.`);
+            }
+
+            closeTenantDrawer();
+        }
+
+        // Bind Drawer click events to Tenant Table rows
+        function bindTenantRowEvents() {
+            document.querySelectorAll('#tenant-table-body tr').forEach(row => {
+                row.style.cursor = 'pointer';
+                row.addEventListener('click', (e) => {
+                    if (e.target.closest('button') || e.target.closest('.icon-btn')) {
+                        return;
+                    }
+                    openTenantDrawer(row);
+                });
+            });
+        }
+
+        // Server Health Resource flutters & API latencies
+        function startServerResourceMonitoring() {
+            setInterval(() => {
+                const valEl = document.getElementById('cpu-health-val');
+                const fillEl = document.getElementById('cpu-health-fill');
+                if (valEl && fillEl) {
+                    const cpuVal = Math.floor(Math.random() * 18) + 18;
+                    valEl.textContent = `${cpuVal}%`;
+                    fillEl.style.width = `${cpuVal}%`;
+                }
+
+                const ramValEl = document.getElementById('ram-health-val');
+                const ramFillEl = document.getElementById('ram-health-fill');
+                if (ramValEl && ramFillEl) {
+                    const ramVal = (4.1 + Math.random() * 0.6).toFixed(1);
+                    const ramPct = ((ramVal / 16) * 100).toFixed(2);
+                    ramValEl.textContent = `${ramVal} / 16 GB`;
+                    ramFillEl.style.width = `${ramPct}%`;
+
+                    // Dynamic online and latency check loop for all apps (including newly added ones!)
+                    document.querySelectorAll('#saas-apps-container .app-card').forEach(card => {
+                        const appId = card.id.replace('app-', '');
+                        const toggleInput = card.querySelector('.switch input');
+                        const isOnline = toggleInput ? toggleInput.checked : false;
+                        
+                        let min = 10, max = 20;
+                        if (appId === 'pos') { min = 10; max = 16; }
+                        else if (appId === 'hr') { min = 14; max = 22; }
+                        else if (appId === 'school') { min = 35; max = 48; }
+                        else if (appId === 'mail') { min = 11; max = 17; }
+                        
+                        updateLatency(appId, isOnline, min, max);
+                    });
+                }
+            }, 3000);
+        }
+
+        function updateLatency(appId, isOnline, min, max) {
+            const valEl = document.getElementById(`lat-val-${appId}`);
+            const dotEl = document.getElementById(`lat-dot-${appId}`);
+            if (valEl && dotEl) {
+                if (isOnline) {
+                    const latency = Math.floor(Math.random() * (max - min)) + min;
+                    valEl.textContent = `${latency} ms`;
+                    valEl.style.color = 'hsl(var(--text-primary))';
+                    dotEl.className = 'latency-dot';
+                    dotEl.style.background = 'hsl(var(--color-success))';
+                    dotEl.style.boxShadow = '0 0 6px hsl(var(--color-success))';
+                } else {
+                    valEl.textContent = 'Offline';
+                    valEl.style.color = 'hsl(var(--text-muted))';
+                    dotEl.className = 'latency-dot';
+                    dotEl.style.background = 'hsl(var(--color-danger))';
+                    dotEl.style.boxShadow = '0 0 6px hsl(var(--color-danger))';
+                }
+            }
+        }
+
+        // ==========================================================================
+        // DEVELOPER TOOLS & BACKUP INTERACTION (PHASE 3)
+        // ==========================================================================
+        const webhookPayloadTemplates = {
+            pos: {
+                "user.created": {
+                    "event": "user.created",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "pos-saas",
+                    "data": {
+                        "user_id": "usr_pos_9988",
+                        "email": "owner-swalayan@toko.com",
+                        "name": "Budi Hartono",
+                        "role": "store_owner",
+                        "outlet_name": "Sinar Jaya Swalayan"
+                    }
+                },
+                "subscription.updated": {
+                    "event": "subscription.updated",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "pos-saas",
+                    "data": {
+                        "tenant_id": "tenant_toko_baru",
+                        "old_plan": "basic",
+                        "new_plan": "pro",
+                        "mrr_value": 220
+                    }
+                },
+                "payment.failed": {
+                    "event": "payment.failed",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "pos-saas",
+                    "data": {
+                        "tenant_id": "tenant_toko_baru",
+                        "invoice_id": "inv_pos_tb_44",
+                        "amount": 45,
+                        "currency": "usd",
+                        "reason": "card_expired"
+                    }
+                },
+                "system.alert": {
+                    "event": "system.alert",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "pos-saas",
+                    "data": {
+                        "level": "warning",
+                        "component": "sync_worker",
+                        "message": "Outlets sync queue exceeded threshold (50 items pending)"
+                    }
+                }
+            },
+            hr: {
+                "user.created": {
+                    "event": "user.created",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "hr-saas",
+                    "data": {
+                        "user_id": "usr_hr_8833",
+                        "email": "hrd@pariwisatajaya.com",
+                        "name": "Siti Aminah",
+                        "role": "hr_manager"
+                    }
+                },
+                "subscription.updated": {
+                    "event": "subscription.updated",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "hr-saas",
+                    "data": {
+                        "tenant_id": "tenant_pariwisata_jaya",
+                        "old_plan": "pro",
+                        "new_plan": "enterprise",
+                        "mrr_value": 450
+                    }
+                },
+                "payment.failed": {
+                    "event": "payment.failed",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "hr-saas",
+                    "data": {
+                        "tenant_id": "tenant_pariwisata_jaya",
+                        "invoice_id": "inv_hr_pj_90",
+                        "amount": 220,
+                        "currency": "usd",
+                        "reason": "insufficient_funds"
+                    }
+                },
+                "system.alert": {
+                    "event": "system.alert",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "hr-saas",
+                    "data": {
+                        "level": "error",
+                        "component": "payroll_service",
+                        "message": "Bank API Gateway timed out during payslip settlement batch"
+                    }
+                }
+            },
+            school: {
+                "user.created": {
+                    "event": "user.created",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "school-saas",
+                    "data": {
+                        "user_id": "usr_edu_4412",
+                        "email": "principal@global-school.edu",
+                        "name": "Dr. Anton Wijaya",
+                        "role": "school_administrator"
+                    }
+                },
+                "subscription.updated": {
+                    "event": "subscription.updated",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "school-saas",
+                    "data": {
+                        "tenant_id": "tenant_global_school",
+                        "old_plan": "pro",
+                        "new_plan": "enterprise",
+                        "mrr_value": 450
+                    }
+                },
+                "payment.failed": {
+                    "event": "payment.failed",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "school-saas",
+                    "data": {
+                        "tenant_id": "tenant_global_school",
+                        "invoice_id": "inv_sch_gs_12",
+                        "amount": 180,
+                        "currency": "usd",
+                        "reason": "card_declined"
+                    }
+                },
+                "system.alert": {
+                    "event": "system.alert",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "school-saas",
+                    "data": {
+                        "level": "error",
+                        "component": "uploader_node",
+                        "message": "Disk quota full (98%) on school media storage bucket"
+                    }
+                }
+            },
+            mail: {
+                "user.created": {
+                    "event": "user.created",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "mail-saas",
+                    "data": {
+                        "user_id": "usr_mail_2211",
+                        "email": "marketing@majuauto.com",
+                        "name": "Heri Susanto",
+                        "role": "marketing_lead"
+                    }
+                },
+                "subscription.updated": {
+                    "event": "subscription.updated",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "mail-saas",
+                    "data": {
+                        "tenant_id": "tenant_maju_auto",
+                        "old_plan": "basic",
+                        "new_plan": "pro",
+                        "mrr_value": 150
+                    }
+                },
+                "payment.failed": {
+                    "event": "payment.failed",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "mail-saas",
+                    "data": {
+                        "tenant_id": "tenant_maju_auto",
+                        "invoice_id": "inv_mail_ma_02",
+                        "amount": 30,
+                        "currency": "usd",
+                        "reason": "invalid_routing_number"
+                    }
+                },
+                "system.alert": {
+                    "event": "system.alert",
+                    "timestamp": Math.floor(Date.now() / 1000),
+                    "app": "mail-saas",
+                    "data": {
+                        "level": "error",
+                        "component": "smtp_gateway",
+                        "message": "SMTP connection refused: too many concurrent requests on gateway cluster"
+                    }
+                }
+            }
+        };
+
+        function updateWebhookPayloadTemplate() {
+            const appSelect = document.getElementById('webhook-target-app');
+            const eventTypeSelect = document.getElementById('webhook-event-type');
+            if (appSelect && eventTypeSelect) {
+                const app = appSelect.value;
+                const eventType = eventTypeSelect.value;
+                const payload = webhookPayloadTemplates[app][eventType];
+                
+                payload.timestamp = Math.floor(Date.now() / 1000);
+                
+                const payloadEl = document.getElementById('webhook-json-payload');
+                if (payloadEl) payloadEl.value = JSON.stringify(payload, null, 4);
+                
+                const urlEl = document.getElementById('webhook-target-url');
+                if (urlEl) urlEl.value = `http://localhost:3000/api/v1/webhooks/${app}`;
+            }
+        }
+
+        function fireTestWebhook() {
+            const urlEl = document.getElementById('webhook-target-url');
+            const appEl = document.getElementById('webhook-target-app');
+            const eventEl = document.getElementById('webhook-event-type');
+            const payloadEl = document.getElementById('webhook-json-payload');
+            const btn = document.getElementById('btn-fire-webhook');
+            const consoleEl = document.getElementById('webhook-response-console');
+
+            if (!urlEl || !appEl || !eventEl || !payloadEl || !btn || !consoleEl) return;
+
+            const url = urlEl.value;
+            const app = appEl.value.toUpperCase();
+            const eventType = eventEl.value;
+            const payload = payloadEl.value;
+
+            try {
+                JSON.parse(payload);
+            } catch (e) {
+                showToast('Format JSON tidak valid!', 'warning');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader" class="animate-spin"></i> Mengirim...`;
+            lucide.createIcons();
+            
+            consoleEl.innerHTML = `<span style="color:hsl(var(--accent-secondary)); font-family:monospace;">[SENDING] Dispatching HTTP POST request to ${url}...</span>`;
+
+            setTimeout(() => {
+                const date = new Date();
+                const latency = Math.floor(Math.random() * 80) + 40;
+                
+                consoleEl.innerHTML = `
+                    <div style="margin-bottom: 5px;"><strong style="color:hsl(var(--color-success));">HTTP/1.1 200 OK</strong></div>
+                    <div style="color:hsl(var(--text-secondary)); font-size:0.75rem; margin-bottom: 10px; font-family:monospace; line-height:1.3;">
+                        Date: ${date.toUTCString()}<br>
+                        Content-Type: application/json; charset=utf-8<br>
+                        X-Response-Time: ${latency}ms<br>
+                        Server: saas-gateway-ingress-nginx
+                    </div>
+                    <div><strong style="color:hsl(var(--accent-secondary));">Response Body:</strong></div>
+                    <pre style="color:hsl(var(--color-success)); font-size:0.8rem; margin-top:5px; font-family:monospace;">{
+    "success": true,
+    "message": "Webhook event [${eventType}] successfully received and queued",
+    "delivery_id": "dlv_${Array.from({length: 8}, () => Math.floor(Math.random()*16).toString(16)).join('')}"
+}</pre>
+                `;
+
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="send"></i> Kirim Webhook Test`;
+                lucide.createIcons();
+
+                showToast('Webhook test berhasil dikirim!', 'success');
+                addLog('success', 'WEBHOOK', `Successfully routed test event [${eventType}] to ${app} Gateway. Response: HTTP 200 OK (${latency}ms).`);
+            }, 1200);
+        }
+
+        // Database backup orchestrator simulation
+        function startDatabaseBackupSimulation() {
+            const btn = document.getElementById('btn-start-backup');
+            const consoleEl = document.getElementById('backup-console-logs');
+
+            if (!btn || !consoleEl) return;
+
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader" class="animate-spin"></i> Mencadangkan...`;
+            lucide.createIcons();
+
+            consoleEl.innerHTML = '';
+            
+            const logs = [
+                { time: 0, text: 'Initiating PostgreSQL cluster backup session...' },
+                { time: 500, text: 'Resolving database connections pool... [OK]' },
+                { time: 1000, text: 'Creating physical schema snapshot (Schemas: POS, HR, EduSchool, Mail)...' },
+                { time: 1600, text: 'Dumping tables content and compiling sequence hashes... (378 tables total)' },
+                { time: 2400, text: 'Compressing archive using gzip (Algorithm: Level-9 Maximum Compression)...' },
+                { time: 3200, text: 'Verifying integrity hash sum... [Checksum SHA-256 matched]' },
+                { time: 3800, text: 'Uploading backup file (saas_db_backup_20260525.sql - 492 MB) to AWS S3 bucket: saas-db-archives... [100%]' },
+                { time: 4500, text: 'DATABASE BACKUP PROCESS SUCCESSFULLY COMPLETED AND VERIFIED!' }
+            ];
+
+            logs.forEach(item => {
+                setTimeout(() => {
+                    const date = new Date();
+                    const timeStr = date.toTimeString().split(' ')[0] + '.' + String(date.getMilliseconds()).padStart(3, '0');
+                    const line = document.createElement('div');
+                    
+                    if (item.text.includes('SUCCESS')) {
+                        line.style.color = 'hsl(var(--color-success))';
+                        line.style.fontWeight = 'bold';
+                        line.innerHTML = `[${timeStr}] <strong style="color:hsl(var(--color-success));">[SUCCESS]</strong> ${item.text}`;
+                    } else if (item.text.includes('OK') || item.text.includes('matched')) {
+                        line.innerHTML = `[${timeStr}] <strong style="color:hsl(var(--accent-secondary));">[SYSTEM]</strong> ${item.text}`;
+                    } else {
+                        line.innerHTML = `[${timeStr}] <span style="color:hsl(var(--text-muted));">[SYSTEM]</span> ${item.text}`;
+                    }
+                    
+                    consoleEl.appendChild(line);
+                    consoleEl.scrollTop = consoleEl.scrollHeight;
+                }, item.time);
+            });
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="database-backup"></i> Buat Backup Baru`;
+                lucide.createIcons();
+
+                const rowsContainer = document.getElementById('backup-history-rows');
+                if (rowsContainer) {
+                    const newRow = document.createElement('tr');
+                    newRow.innerHTML = `
+                        <td style="padding:10px; font-family:monospace; color:hsl(var(--text-primary));">saas_prod_backup_2026_05_25.sql</td>
+                        <td style="padding:10px;">492 MB</td>
+                        <td style="padding:10px;">25 Mei 2026</td>
+                        <td style="padding:10px; text-align:right; display:flex; gap:6px; justify-content:flex-end;">
+                            <button class="btn btn-secondary" style="padding:4px 8px; font-size:0.7rem;" onclick="simulateRestoreBackup('saas_prod_backup_2026_05_25.sql')">Restore</button>
+                            <button class="icon-btn" style="width:24px; height:24px;" onclick="showToast('Mengunduh file backup...', 'success')"><i data-lucide="download" style="font-size:0.75rem;"></i></button>
+                        </td>
+                    `;
+                    rowsContainer.insertBefore(newRow, rowsContainer.firstChild);
+                    lucide.createIcons();
+                }
+
+                const bCountEl = document.getElementById('backup-total-count');
+                if (bCountEl) {
+                    const currentCount = parseInt(bCountEl.textContent) || 0;
+                    bCountEl.textContent = `${currentCount + 1} File`;
+                }
+
+                const bSizeEl = document.getElementById('backup-total-size');
+                if (bSizeEl) {
+                    const currentSize = parseFloat(bSizeEl.textContent) || 0;
+                    bSizeEl.textContent = `${(currentSize + 0.49).toFixed(2)} GB`;
+                }
+
+                showToast('Pencadangan database berhasil diselesaikan!', 'success');
+                addLog('success', 'BACKUP', 'Automated database backup successfully created, compressed, and archived to AWS S3 (saas_db_backup_2026_05_25.sql).');
+            }, 4600);
+        }
+
+        // Restore backup confirmation & simulator
+        function simulateRestoreBackup(filename) {
+            const warn = confirm(`🔴 PERINGATAN BAHAYA:\n\nMemulihkan database dari arsip [ ${filename} ] akan menimpa seluruh data tenant, log sistem, dan nominal billing saat ini dengan data cadangan lama!\n\nApakah Anda yakin ingin memulihkan database?`);
+            
+            if (warn) {
+                showToast(`Memulai restorasi database dari ${filename}...`, 'warning');
+                addLog('warning', 'RESTORE', `Database restoration session initialized for file: ${filename} by administrator.`);
+                
+                document.querySelector('[data-tab="logs"]').click();
+                
+                setTimeout(() => {
+                    addLog('info', 'RESTORE', 'Overwriting system structures with dump files schemas...');
+                    addLog('info', 'RESTORE', 'Flushing active cache database registries...');
+                }, 1000);
+
+                setTimeout(() => {
+                    document.querySelectorAll('#tenant-table-body tr').forEach(row => {
+                        const statusCell = row.cells[4];
+                        if (statusCell) statusCell.innerHTML = `<span class="status-pill online"><span class="pulse-dot"></span> Aktif</span>`;
+                    });
+                    
+                    recalculateGlobalMRR();
+                    
+                    showToast('Database berhasil dipulihkan ke kondisi optimal!', 'success');
+                    addLog('success', 'RESTORE', `Database successfully RESTORED and synchronized from archive ${filename}. System is fully green.`);
+                }, 2800);
+            }
+        }
+
+        // 4. Toggle SaaS App Status
+        function toggleSaaSApp(appId, checkbox) {
+            const statusTag = document.getElementById(`status-tag-${appId}`);
+            const appCard = document.getElementById(`app-${appId}`);
+            
+            if (checkbox.checked) {
+                statusTag.className = "status-pill online";
+                statusTag.innerHTML = `<span class="pulse-dot"></span> Online`;
+                showToast(`Aplikasi ${appId.toUpperCase()} SaaS telah diaktifkan kembali!`, 'success');
+                addLog('success', appId.toUpperCase(), `Service is ONLINE. Listener initialized successfully on port ${Math.floor(Math.random() * 2000) + 3000}`);
+            } else {
+                statusTag.className = "status-pill offline";
+                statusTag.innerHTML = `<span class="pulse-dot"></span> Offline`;
+                showToast(`Aplikasi ${appId.toUpperCase()} SaaS dinonaktifkan!`, 'warning');
+                addLog('warning', appId.toUpperCase(), `Service has been disabled by Administrator. Connection pool closed.`);
+            }
+            updateTenantTableStatusByApp(appId, checkbox.checked);
+        }
+
+        function updateTenantTableStatusByApp(appId, isOnline) {
+            const rows = document.querySelectorAll('#tenant-table-body tr');
+            const targetAppText = appId === 'pos' ? 'POS SaaS App' 
+                                : appId === 'hr' ? 'HR & Staff SaaS' 
+                                : appId === 'school' ? 'EduSchool SaaS' 
+                                : 'Mail Automation SaaS';
+                                
+            rows.forEach(row => {
+                const appCell = row.cells[1].textContent.trim();
+                if (appCell === targetAppText) {
+                    const statusCell = row.cells[4];
+                    if (isOnline) {
+                        statusCell.innerHTML = `<span class="status-pill online"><span class="pulse-dot"></span> Aktif</span>`;
+                    } else {
+                        statusCell.innerHTML = `<span class="status-pill offline"><span class="pulse-dot"></span> Offline</span>`;
+                    }
+                }
+            });
+        }
+
+        // 5. Filter Tenant Table (Live Search)
+        function filterTenantTable() {
+            const input = document.getElementById('tenant-search').value.toLowerCase();
+            const rows = document.querySelectorAll('#tenant-table-body tr');
+            
+            rows.forEach(row => {
+                const nameCell = row.querySelector('.tenant-name').textContent.toLowerCase();
+                const domainCell = row.querySelector('.tenant-domain').textContent.toLowerCase();
+                const saasCell = row.cells[1].textContent.toLowerCase();
+                
+                if (nameCell.includes(input) || domainCell.includes(input) || saasCell.includes(input)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // ==========================================================================
+        // UPGRADE: SPOTLIGHT COMMAND CENTER SEARCH LOGIC (PHASE 2)
+        // ==========================================================================
+        let spotlightIndex = [];
+        let selectedIndex = -1;
+
+        function getSpotlightIndexData() {
+            const index = [];
+
+            // 1. Indeks Aplikasi SaaS
+            document.querySelectorAll('#saas-apps-container .app-card').forEach(card => {
+                const name = card.querySelector('.app-name').textContent.trim();
+                const desc = card.querySelector('.app-category').textContent.trim();
+                const isChecked = card.querySelector('.switch input').checked;
+                index.push({
+                    type: 'app',
+                    title: name,
+                    subtitle: desc,
+                    tag: isChecked ? 'Online' : 'Offline',
+                    tagClass: isChecked ? 'online' : 'offline',
+                    icon: 'server',
+                    targetSelector: `#${card.id}`,
+                    tab: 'apps'
+                });
+            });
+
+            // 2. Indeks Penyewa (Tenants)
+            document.querySelectorAll('#tenant-table-body tr').forEach(row => {
+                const name = row.querySelector('.tenant-name').textContent.trim();
+                const domain = row.querySelector('.tenant-domain').textContent.trim();
+                const saas = row.cells[1].textContent.trim();
+                const plan = row.querySelector('.badge-plan').textContent.trim();
+                index.push({
+                    type: 'tenant',
+                    title: name,
+                    subtitle: `${domain} • ${saas}`,
+                    tag: plan,
+                    tagClass: plan.toLowerCase().includes('enterprise') ? 'enterprise' : plan.toLowerCase().includes('pro') ? 'pro' : 'basic',
+                    icon: 'users',
+                    tab: 'tenants'
+                });
+            });
+
+            // 3. Indeks Insiden Aktif
+            document.querySelectorAll('#active-incidents-tbody tr').forEach(row => {
+                if (row.cells.length < 2 || row.cells[0].textContent.includes('Hebat!')) return;
+                const incId = row.cells[0].textContent.trim();
+                const app = row.cells[1].textContent.trim();
+                const desc = row.cells[2].textContent.trim();
+                const severity = row.cells[3].textContent.trim();
+                index.push({
+                    type: 'incident',
+                    title: `${incId}: ${app}`,
+                    subtitle: desc,
+                    tag: severity,
+                    tagClass: severity.toLowerCase() === 'critical' ? 'enterprise' : 'pro',
+                    icon: 'shield-alert',
+                    targetSelector: `#${row.id}`,
+                    tab: 'logs'
+                });
+            });
+
+            // 4. Indeks Navigasi Menu
+            const headingsMap = {
+                dashboard: "Dashboard Ringkasan Metrik",
+                apps: "SaaS Directory & Status Aplikasi",
+                tenants: "Tenants Billing & Langganan",
+                logs: "Sistem Log & Pusat Insiden",
+                devtools: "Webhooks Tester & Database Backup",
+                settings: "Global Settings & Resource Limits"
+            };
+            document.querySelectorAll('.sidebar-menu .menu-item').forEach(item => {
+                const tab = item.getAttribute('data-tab');
+                const title = item.querySelector('span').textContent.trim();
+                index.push({
+                    type: 'nav',
+                    title: `Navigasi: ${title}`,
+                    subtitle: headingsMap[tab] || '',
+                    tag: 'Menu',
+                    tagClass: 'basic',
+                    icon: item.querySelector('i').getAttribute('data-lucide') || 'compass',
+                    tab: tab
+                });
+            });
+
+            return index;
+        }
+
+        function openSpotlightSearch() {
+            spotlightIndex = getSpotlightIndexData();
+            selectedIndex = -1;
+            
+            const overlay = document.getElementById('spotlight-overlay');
+            const input = document.getElementById('spotlight-input');
+            
+            if (overlay && input) {
+                overlay.classList.add('active');
+                input.value = '';
+                input.focus();
+                renderSpotlightResults([]);
+                addLog('info', 'SYSTEM', 'Spotlight Search Command Center opened by admin.');
+            }
+        }
+
+        function closeSpotlightSearch() {
+            const overlay = document.getElementById('spotlight-overlay');
+            if (overlay) overlay.classList.remove('active');
+        }
+
+        function handleSpotlightSearch(e) {
+            const query = e.target.value.toLowerCase().trim();
+            
+            // Handle Navigation Keys
+            const items = document.querySelectorAll('.spotlight-item');
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (items.length === 0) return;
+                selectedIndex = (selectedIndex + 1) % items.length;
+                updateSelectedSpotlightItem(items);
+                return;
+            }
+            if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (items.length === 0) return;
+                selectedIndex = (selectedIndex - 1 + items.length) % items.length;
+                updateSelectedSpotlightItem(items);
+                return;
+            }
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const activeItem = document.querySelector('.spotlight-item.selected');
+                if (activeItem) {
+                    activeItem.click();
+                } else if (items.length > 0) {
+                    items[0].click();
+                }
+                return;
+            }
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeSpotlightSearch();
+                return;
+            }
+
+            if (query === '') {
+                renderSpotlightResults([]);
+                return;
+            }
+
+            // Filter results
+            const results = spotlightIndex.filter(item => {
+                return item.title.toLowerCase().includes(query) || 
+                       item.subtitle.toLowerCase().includes(query) || 
+                       item.type.toLowerCase().includes(query);
+            });
+
+            renderSpotlightResults(results);
+        }
+
+        function updateSelectedSpotlightItem(items) {
+            items.forEach((item, idx) => {
+                if (idx === selectedIndex) {
+                    item.classList.add('selected');
+                    item.scrollIntoView({ block: 'nearest' });
+                } else {
+                    item.classList.remove('selected');
+                }
+            });
+        }
+
+        function renderSpotlightResults(results) {
+            const container = document.getElementById('spotlight-results-container');
+            if (!container) return;
+
+            if (results.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 30px; color: hsl(var(--text-muted)); font-style: italic;">
+                        ${document.getElementById('spotlight-input').value.trim() === '' 
+                            ? 'Ketik kata kunci untuk mencari penyewa, aplikasi SaaS, log kejadian, atau insiden...' 
+                            : 'Tidak ada hasil pencarian yang cocok.'}
+                    </div>
+                `;
+                return;
+            }
+
+            // Group by type
+            const groups = {
+                nav: { name: 'Navigasi Menu', items: [] },
+                app: { name: 'Aplikasi SaaS', items: [] },
+                tenant: { name: 'Penyewa & Staf', items: [] },
+                incident: { name: 'Insiden Operasional', items: [] }
+            };
+
+            results.forEach(res => {
+                if (groups[res.type]) {
+                    groups[res.type].items.push(res);
+                }
+            });
+
+            let html = '';
+            selectedIndex = 0; // Reset selected item index to first
+
+            Object.keys(groups).forEach(type => {
+                const group = groups[type];
+                if (group.items.length > 0) {
+                    html += `
+                        <div>
+                            <div class="spotlight-section-title">${group.name}</div>
+                            <div class="spotlight-results-group">
+                    `;
+                    
+                    group.items.forEach(item => {
+                        const itemStr = JSON.stringify(item).replace(/"/g, '&quot;');
+                        html += `
+                            <div class="spotlight-item" onclick="triggerSpotlightAction(${itemStr})">
+                                <div class="spotlight-item-left">
+                                    <div class="spotlight-item-icon">
+                                        <i data-lucide="${item.icon}" style="width:16px; height:16px;"></i>
+                                    </div>
+                                    <div>
+                                        <div class="spotlight-item-title">${escapeHtml(item.title)}</div>
+                                        <div class="spotlight-item-desc">${escapeHtml(item.subtitle)}</div>
+                                    </div>
+                                </div>
+                                <span class="spotlight-item-tag badge-plan ${item.tagClass}">${item.tag}</span>
+                            </div>
+                        `;
+                    });
+                    
+                    html += `
+                            </div>
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = html;
+            lucide.createIcons();
+            
+            // Highlight first element
+            const items = document.querySelectorAll('.spotlight-item');
+            if (items.length > 0) items[0].classList.add('selected');
+        }
+
+        function triggerSpotlightAction(item) {
+            closeSpotlightSearch();
+
+            // 1. Switch Tab
+            const menuBtn = document.querySelector(`.sidebar-menu .menu-item[data-tab="${item.tab}"]`);
+            if (menuBtn) menuBtn.click();
+
+            // 2. Perform Focus/Animation
+            setTimeout(() => {
+                let target = null;
+                if (item.targetSelector) {
+                    target = document.querySelector(item.targetSelector);
+                } else if (item.type === 'tenant') {
+                    // Find row by company name in table
+                    document.querySelectorAll('#tenant-table-body tr').forEach(row => {
+                        if (row.querySelector('.tenant-name') && row.querySelector('.tenant-name').textContent.trim() === item.title) {
+                            target = row;
+                        }
+                    });
+                }
+
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Add bright glowing flash animation!
+                    target.classList.add('neon-flash-active');
+                    setTimeout(() => {
+                        target.classList.remove('neon-flash-active');
+                    }, 2000);
+
+                    // If it's a tenant, show toast details
+                    if (item.type === 'tenant') {
+                        showToast(`Fokus ke penyewa: ${item.title}`, 'info');
+                    } else if (item.type === 'app') {
+                        showToast(`Fokus ke aplikasi: ${item.title}`, 'info');
+                    } else if (item.type === 'incident') {
+                        showToast(`Fokus ke insiden: ${item.title}`, 'warning');
+                    }
+                }
+            }, 350);
+        }
+
+        function escapeHtml(str) {
+            return str
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Global Keydown bindings for Spotlight (Ctrl+K / Cmd+K)
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                openSpotlightSearch();
+            }
+        });
+
+        // Intercept header search clicks
+        const headerSearchEl = document.querySelector('.header-search');
+        if (headerSearchEl) {
+            headerSearchEl.style.cursor = 'pointer';
+            headerSearchEl.addEventListener('click', (e) => {
+                e.preventDefault();
+                openSpotlightSearch();
+            });
+            // Prevent actual input typing
+            const searchInput = headerSearchEl.querySelector('input');
+            if (searchInput) {
+                searchInput.addEventListener('mousedown', (e) => {
+                    e.preventDefault();
+                    openSpotlightSearch();
+                });
+            }
+        }
+
+        // 7. Modals Controllers
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function openApiConfig(appName, secretKey) {
+            document.getElementById('api-modal-appname').value = appName;
+            document.getElementById('api-modal-secret').value = secretKey;
+            openModal('api-modal-overlay');
+        }
+
+        function regenerateSaaSSecret() {
+            const randomHex = Array.from({length: 12}, () => Math.floor(Math.random()*16).toString(16)).join('');
+            const newKey = `saas_secret_reg_${randomHex}`;
+            document.getElementById('api-modal-secret').value = newKey;
+            showToast('API secret key berhasil diregenerasi!', 'success');
+            addLog('info', 'SYSTEM', `API key regenerated for application: ${document.getElementById('api-modal-appname').value}`);
+        }
+
+        // Add SaaS App Creation simulation
+        function createNewSaaSApp() {
+            const name = document.getElementById('new-app-name').value;
+            const desc = document.getElementById('new-app-desc').value;
+            const price = document.getElementById('new-app-price').value || "49";
+            const icon = document.getElementById('new-app-icon').value;
+            const color = document.getElementById('new-app-color').value;
+
+            if (name.trim() === '' || desc.trim() === '') {
+                showToast('Nama dan Deskripsi wajib diisi!', 'warning');
+                return;
+            }
+
+            const cleanId = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+            const container = document.getElementById('saas-apps-container');
+
+            // Accent color mapping for JS & inline styling
+            let colorHex = 'hsl(var(--accent-primary))';
+            if (color === 'emerald') colorHex = 'hsl(var(--accent-emerald))';
+            else if (color === 'sky') colorHex = 'hsl(var(--accent-sky))';
+            else if (color === 'pink') colorHex = 'hsl(var(--accent-pink))';
+            else if (color === 'orange') colorHex = 'hsl(var(--accent-orange))';
+
+            const appCard = document.createElement('div');
+            appCard.className = `app-card theme-${color}`;
+            appCard.id = `app-${cleanId}`;
+            appCard.innerHTML = `
+                <div class="app-card-header">
+                    <div class="app-meta">
+                        <div class="app-logo">
+                            <i data-lucide="${icon}"></i>
+                        </div>
+                        <div>
+                            <h4 class="app-name">${name}</h4>
+                            <span class="app-category">${desc}</span>
+                        </div>
+                    </div>
+                    <span class="status-pill online" id="status-tag-${cleanId}"><span class="pulse-dot"></span> Online</span>
+                </div>
+                <p style="font-size: 0.85rem; color: hsl(var(--text-secondary)); line-height: 1.5;">
+                    Sistem SaaS baru yang dideploy secara otomatis oleh orkestrator sistem.
+                </p>
+                <div class="app-stats-row">
+                    <div class="app-mini-stat">
+                        <span class="app-mini-label">Tenant</span>
+                        <span class="app-mini-value">1 Tenant</span>
+                    </div>
+                    <div class="app-mini-stat">
+                        <span class="app-mini-label">Monthly Rev</span>
+                        <span class="app-mini-value">$${price}</span>
+                    </div>
+                </div>
+                <div class="app-card-footer">
+                    <span style="font-size: 0.8rem; color: hsl(var(--text-muted)); font-weight: 500;">Status Aplikasi</span>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <button class="icon-btn" style="width: 32px; height: 32px; border-radius: var(--border-radius-sm);" onclick="openApiConfig('${name}', 'saas_sec_new_${Math.floor(Math.random()*899999)+100000}')">
+                            <i data-lucide="key" style="font-size: 0.9rem;"></i>
+                        </button>
+                        <label class="switch">
+                            <input type="checkbox" checked onchange="toggleSaaSApp('${cleanId}', this)">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(appCard);
+            
+            // Dynamically register inside dynamic Telemetry Chart state
+            telemetryData[cleanId] = {
+                label: `${name}`,
+                color: colorHex,
+                colorGlow: colorHex.replace(')', ', 0.3)'),
+                colorDot: colorHex,
+                strokeGlow: `drop-shadow(0px 4px 8px ${colorHex.replace(')', ', 0.5)')})`,
+                mrr: [0, 0, 0, 0, 0, parseInt(price)],
+                tenants: [0, 0, 0, 0, 0, 1],
+                yCoords: [180, 180, 180, 180, 180, 180 - Math.min(140, parseInt(price) * 1.5)],
+                yCtrl: 180
+            };
+
+            // Dynamically add a button to the telemetry chart legend
+            const legendContainer = document.querySelector('.chart-legend');
+            if (legendContainer) {
+                const newBtn = document.createElement('button');
+                newBtn.className = 'chart-legend-btn';
+                newBtn.id = `chart-btn-${cleanId}`;
+                newBtn.onclick = () => filterTelemetryChart(cleanId);
+                newBtn.innerHTML = `
+                    <span class="legend-dot" style="background: ${colorHex}; box-shadow: 0 0 6px ${colorHex};"></span>
+                    ${name}
+                `;
+                legendContainer.appendChild(newBtn);
+            }
+
+            // Dynamically append latency item to Health check list
+            const latencyList = document.querySelector('.latency-list');
+            if (latencyList) {
+                const latencyItem = document.createElement('div');
+                latencyItem.className = 'latency-item';
+                latencyItem.innerHTML = `
+                    <span style="display:flex; align-items:center; gap:8px;">
+                        <span class="latency-dot" id="lat-dot-${cleanId}" style="background: ${colorHex}; box-shadow: 0 0 6px ${colorHex};"></span>
+                        ${name} API Gateway
+                    </span>
+                    <span style="font-weight:700;" id="lat-val-${cleanId}">15 ms</span>
+                `;
+                latencyList.appendChild(latencyItem);
+            }
+
+            // Re-render Lucide icons
+            lucide.createIcons();
+            
+            closeModal('add-app-modal');
+            showToast(`Aplikasi ${name} berhasil dideploy dan online!`, 'success');
+            
+            // Update stats
+            const currentTenantVal = parseInt(document.getElementById('tenant-val').textContent);
+            document.getElementById('tenant-val').textContent = currentTenantVal + 1;
+            
+            const currentMRRVal = parseInt(document.getElementById('mrr-val').textContent.replace('$', '').replace(',', ''));
+            document.getElementById('mrr-val').textContent = `$${(currentMRRVal + parseInt(price)).toLocaleString()}`;
+
+            // Add dynamic log
+            addLog('success', 'DEPLOYER', `SaaS app ${name} successfully compiled, containerized, and deployed to Kubernetes cluster.`);
+
+            // Reset inputs
+            document.getElementById('new-app-name').value = '';
+            document.getElementById('new-app-desc').value = '';
+            document.getElementById('new-app-price').value = '';
+        }
+
+        // 8. Custom Toast Notification
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            
+            let icon = 'info';
+            if (type === 'success') icon = 'check-circle';
+            if (type === 'warning') icon = 'alert-triangle';
+            if (type === 'info') icon = 'info';
+
+            toast.innerHTML = `
+                <div class="toast-icon" style="color: ${type === 'success' ? 'hsl(var(--color-success))' : type === 'warning' ? 'hsl(var(--color-warning))' : 'hsl(var(--accent-primary))'}">
+                    <i data-lucide="${icon}"></i>
+                </div>
+                <span class="toast-message">${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            // Trigger animation
+            setTimeout(() => toast.classList.add('active'), 50);
+
+            // Auto destroy after 4 seconds
+            setTimeout(() => {
+                toast.classList.remove('active');
+                setTimeout(() => toast.remove(), 400);
+            }, 4000);
+        }
+
+        // Helper copy to clipboard
+        function copyToClipboard(elementId) {
+            const input = document.getElementById(elementId);
+            input.type = 'text'; // Make it text to ensure copying works seamlessly
+            input.select();
+            document.execCommand('copy');
+            input.type = elementId === 'jwt-secret' ? 'password' : 'password'; // Re-hide if private
+            window.getSelection().removeAllRanges();
+            showToast('Kunci disalin ke papan klip!', 'success');
+        }
+
+        // ==========================================
+        // LIVE TERMINAL LOGS EMULATOR
+        // ==========================================
+        const terminalBody = document.getElementById('terminal-body-console');
+        const logBuffer = [];
+        let globalErrorCount = 0;
+        let activeLogLevelFilter = 'all';
+        let activeLogSearchQuery = '';
+
+        function addLog(tag, source, message) {
+            const date = new Date();
+            const timeStr = date.toTimeString().split(' ')[0] + '.' + String(date.getMilliseconds()).padStart(3, '0');
+            
+            // Push to local buffer
+            const newLog = { time: timeStr, tag, source, message };
+            logBuffer.push(newLog);
+            if (logBuffer.length > 200) logBuffer.shift();
+
+            // Render log if it matches current filters
+            if (shouldShowLog(newLog)) {
+                renderSingleLog(newLog);
+            }
+
+            if (tag === 'error') {
+                globalErrorCount++;
+                document.getElementById('log-count').textContent = globalErrorCount;
+                document.getElementById('log-trend').className = "stat-trend up";
+                document.getElementById('log-trend').innerHTML = `<i data-lucide="trending-up"></i><span>+${globalErrorCount} errors</span><span class="stat-trend-label">Aktif</span>`;
+                lucide.createIcons();
+            }
+        }
+
+        function shouldShowLog(log) {
+            const matchesLevel = activeLogLevelFilter === 'all' || log.tag === activeLogLevelFilter;
+            const matchesSearch = activeLogSearchQuery === '' || 
+                                  log.message.toLowerCase().includes(activeLogSearchQuery) || 
+                                  log.source.toLowerCase().includes(activeLogSearchQuery) ||
+                                  log.tag.toLowerCase().includes(activeLogSearchQuery);
+            return matchesLevel && matchesSearch;
+        }
+
+        function renderSingleLog(log) {
+            const logLine = document.createElement('div');
+            logLine.className = 'log-entry';
+            logLine.innerHTML = `
+                <span class="log-time">[${log.time}]</span>
+                <span class="log-tag ${log.tag}">${log.tag}</span>
+                <span class="log-source" style="color: hsl(var(--text-muted)); font-weight: bold; margin-right: 5px;">[${log.source}]</span>
+                <span class="log-message">${log.message}</span>
+            `;
+            terminalBody.appendChild(logLine);
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+
+            if (terminalBody.childElementCount > 100) {
+                terminalBody.removeChild(terminalBody.firstChild);
+            }
+        }
+
+        function filterSystemLogs(level) {
+            activeLogLevelFilter = level;
+            
+            // Toggle active classes on level buttons
+            document.querySelectorAll('.log-filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.querySelector(`.log-filter-btn[data-level="${level}"]`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // Refresh terminal body console
+            rebuildTerminalDisplay();
+            showToast(`Konsol log difilter ke level: ${level.toUpperCase()}`, 'info');
+        }
+
+        function searchSystemLogs(query) {
+            activeLogSearchQuery = query.toLowerCase().trim();
+            rebuildTerminalDisplay();
+        }
+
+        function rebuildTerminalDisplay() {
+            terminalBody.innerHTML = '';
+            const matchingLogs = logBuffer.filter(shouldShowLog);
+            // Render at most 100 matching logs
+            const renderList = matchingLogs.slice(-100);
+            renderList.forEach(log => {
+                const logLine = document.createElement('div');
+                logLine.className = 'log-entry';
+                logLine.innerHTML = `
+                    <span class="log-time">[${log.time}]</span>
+                    <span class="log-tag ${log.tag}">${log.tag}</span>
+                    <span class="log-source" style="color: hsl(var(--text-muted)); font-weight: bold; margin-right: 5px;">[${log.source}]</span>
+                    <span class="log-message">${log.message}</span>
+                `;
+                terminalBody.appendChild(logLine);
+            });
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+        }
+
+        function exportSystemLogsSimulation(btn) {
+            if (logBuffer.length === 0) {
+                showToast('Tidak ada log untuk diekspor!', 'warning');
+                return;
+            }
+
+            btn.disabled = true;
+            const origHTML = btn.innerHTML;
+            btn.innerHTML = `<i data-lucide="loader" class="animate-spin" style="width:14px; height:14px;"></i> Mengekspor...`;
+            lucide.createIcons();
+
+            setTimeout(() => {
+                // Generate JSON file download simulation
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(logBuffer, null, 4));
+                const downloadAnchor = document.createElement('a');
+                downloadAnchor.setAttribute("href", dataStr);
+                
+                const date = new Date().toISOString().split('T')[0];
+                downloadAnchor.setAttribute("download", `saas_system_logs_${date}.json`);
+                document.body.appendChild(downloadAnchor);
+                downloadAnchor.click();
+                downloadAnchor.remove();
+
+                btn.disabled = false;
+                btn.innerHTML = origHTML;
+                lucide.createIcons();
+
+                showToast('Ekspor berkas log JSON berhasil diunduh!', 'success');
+                addLog('success', 'AUDITOR', `System audit logs successfully compiled and exported in JSON format (Total: ${logBuffer.length} entries).`);
+            }, 1200);
+        }
+
+        function clearLogs() {
+            terminalBody.innerHTML = '';
+            logBuffer.length = 0; // Clear search buffer as well
+            showToast('Konsol log dibersihkan!', 'info');
+        }
+
+        function generateSimulatedError() {
+            const errorTypes = [
+                { app: 'POS', msg: 'Database connection timeout: could not reach host replica-01.db.internal' },
+                { app: 'HR', msg: 'Failed to process payslip payload: signature mismatch in JWT authentication header' },
+                { app: 'SCHOOL', msg: 'File Upload Error: Tenant exceeded allocated disk quota of 25MB' },
+                { app: 'MAIL', msg: 'SMTP Gateway Timeout: connection refused for outgoing broadcast channel' }
+            ];
+            
+            const err = errorTypes[Math.floor(Math.random() * errorTypes.length)];
+            addLog('error', err.app, err.msg);
+            showToast(`Error baru terekam di modul ${err.app}! Periksa konsol logs.`, 'warning');
+        }
+
+        // ==========================================================================
+        // INCIDENT MANAGEMENT & TICKER ROUTINES (PHASE 4)
+        // ==========================================================================
+        
+        // Live Tenant Activity Ticker
+        function addLiveTenantActivity(company, action, app, time) {
+            const container = document.getElementById('live-activity-ticker-container');
+            if (!container) return;
+
+            if (container.querySelector('div[style*="italic"]')) {
+                container.innerHTML = '';
+            }
+
+            const item = document.createElement('div');
+            item.className = 'ticker-item';
+            
+            let appColor = 'hsl(var(--accent-primary))';
+            if (app.includes('HR')) appColor = 'hsl(var(--accent-secondary))';
+            if (app.includes('School')) appColor = 'hsl(var(--color-warning))';
+            if (app.includes('Mail')) appColor = 'hsl(var(--color-danger))';
+
+            item.innerHTML = `
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <div style="width:8px; height:8px; border-radius:50%; background:${appColor}; box-shadow: 0 0 6px ${appColor};"></div>
+                    <div>
+                        <strong style="color:hsl(var(--text-primary));">${company}</strong> 
+                        <span style="color:hsl(var(--text-secondary));">${action}</span>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; font-size:0.75rem;">
+                    <span style="font-weight:600; color:${appColor};">${app}</span>
+                    <span style="color:hsl(var(--text-muted)); font-style:italic;">${time}</span>
+                </div>
+            `;
+
+            container.insertBefore(item, container.firstChild);
+
+            if (container.childElementCount > 4) {
+                container.removeChild(container.lastChild);
+            }
+        }
+
+        function startLiveActivityFeedSimulator() {
+            addLiveTenantActivity("Acme Corporation", "menerbitkan invoice kasir #INV-8910 senilai $125", "POS SaaS App", "10 detik lalu");
+            addLiveTenantActivity("Pariwisata Jaya", "menyetujui penggajian bulan Mei untuk 45 staf", "HR & Staff SaaS", "30 detik lalu");
+            addLiveTenantActivity("Global School", "mencatat kehadiran 142 siswa di kelas X-A", "EduSchool SaaS", "1 menit lalu");
+            addLiveTenantActivity("Maju Auto Agency", "mengirim email newsletter kampanye promo gajian", "Mail Automation SaaS", "2 menit lalu");
+
+            const companies = [
+                { name: "Acme Corporation", app: "POS SaaS App", key: "pos" },
+                { name: "Pariwisata Jaya Group", app: "HR & Staff SaaS", key: "hr" },
+                { name: "Global International School", app: "EduSchool SaaS", key: "school" },
+                { name: "Toko Baru Swalayan", app: "POS SaaS App", key: "pos" },
+                { name: "Maju Auto Agency", app: "Mail Automation SaaS", key: "mail" }
+            ];
+
+            const actions = {
+                pos: [
+                    "menerbitkan invoice kasir #INV-ORD senilai $",
+                    "menambahkan 12 unit barang restock inventaris",
+                    "melakukan tutup kasir harian outlet cabang utama",
+                    "menghubungkan mesin EDC pembayaran otomatis baru"
+                ],
+                hr: [
+                    "mengajukan persetujuan klaim medis staf senilai $",
+                    "memperbarui data absensi bulanan divisi marketing",
+                    "mengunduh slip gaji bulan berjalan format PDF",
+                    "menambahkan draf kontrak kerja karyawan magang baru"
+                ],
+                school: [
+                    "mencatat pembayaran iuran SPP siswa kelas XII-B",
+                    "mengunggah berkas modul ujian e-learning Matematika",
+                    "menerbitkan pengumuman libur semester ganjil",
+                    "mencatat absensi kehadiran siswa kelas XI-IPA"
+                ],
+                mail: [
+                    "melakukan sinkronisasi daftar kontak (340 alamat email)",
+                    "membuat draf kampanye newsletter promosi akhir bulan",
+                    "mengirim draf broadcast email diskon ulang tahun member",
+                    "memantau rasio tingkat klik (click rate) buletin mingguan"
+                ]
+            };
+
+            setInterval(() => {
+                const comp = companies[Math.floor(Math.random() * companies.length)];
+                
+                let isOnline = true;
+                const toggleEl = document.querySelector(`#app-${comp.key} .switch input`);
+                if (toggleEl && !toggleEl.checked) {
+                    isOnline = false;
+                }
+
+                if (isOnline) {
+                    const rawAction = actions[comp.key][Math.floor(Math.random() * actions[comp.key].length)];
+                    let finalAction = rawAction;
+                    if (rawAction.includes("senilai $")) {
+                        finalAction = `${rawAction}${Math.floor(Math.random() * 120) + 15}`;
+                    }
+                    addLiveTenantActivity(comp.name, finalAction, comp.app, "Baru saja");
+                }
+            }, 5000);
+        }
+
+        // Incident Resolving Module
+        let activeIncidentId = null;
+
+        function openResolveIncidentModal(incId, appName, desc, severity, loggedTime) {
+            activeIncidentId = incId;
+            
+            document.getElementById('incident-modal-id').textContent = incId;
+            document.getElementById('incident-modal-app').textContent = appName;
+            document.getElementById('incident-modal-desc').textContent = desc;
+            
+            const sevEl = document.getElementById('incident-modal-severity');
+            sevEl.textContent = severity;
+            
+            const iconEl = document.getElementById('incident-modal-icon');
+            if (severity === 'Critical') {
+                if (sevEl) sevEl.style.color = 'hsl(var(--color-danger))';
+                if (iconEl) iconEl.style.color = 'hsl(var(--color-danger))';
+            } else {
+                if (sevEl) sevEl.style.color = 'hsl(var(--color-warning))';
+                if (iconEl) iconEl.style.color = 'hsl(var(--color-warning))';
+            }
+
+            const timeline = document.getElementById('incident-modal-timeline');
+            if (timeline) {
+                timeline.innerHTML = `
+                    <div>[${loggedTime}] <span style="color:hsl(var(--color-danger)); font-weight:bold;">[TRIGGERED]</span> Incident auto-detected by Kubernetes replica probe.</div>
+                    <div>[${loggedTime}] <span style="color:hsl(var(--accent-secondary)); font-weight:bold;">[ROUTED]</span> Secure alert payload dispatched to OpsGenie / Slack channels.</div>
+                    <div>[${loggedTime}] <span style="color:hsl(var(--text-muted)); font-weight:bold;">[INVESTIGATING]</span> System waiting for administrator resolution confirmation.</div>
+                `;
+            }
+
+            const noteEl = document.getElementById('incident-resolution-note');
+            if (noteEl) {
+                noteEl.value = severity === 'Critical' 
+                    ? "Redis Cache Connection successfully restored. Kubernetes pod replica validated as green."
+                    : "SMTP Delivery threshold limit adjusted. Active outbound broad queues successfully flushed.";
+            }
+
+            openModal('incident-modal-overlay');
+        function confirmResolveIncident() {
+            if (!activeIncidentId) return;
+
+            const note = document.getElementById('incident-resolution-note').value;
+            const rowId = `incident-row-${activeIncidentId.split('-')[1]}`;
+            const incRow = document.getElementById(rowId);
+            
+            if (incRow) {
+                const appName = incRow.cells[1].textContent.trim();
+                const desc = incRow.cells[2].textContent.trim();
+                const severity = incRow.cells[3].textContent.trim();
+
+                incRow.style.transition = 'all 0.5s ease';
+                incRow.style.opacity = '0';
+                
+                setTimeout(() => {
+                    incRow.remove();
+                    
+                    // Move to resolved archive table
+                    const resolvedTbody = document.getElementById('resolved-incidents-tbody');
+                    if (resolvedTbody) {
+                        // If it contains the default empty row, clear it
+                        if (resolvedTbody.querySelector('td[colspan]')) {
+                            resolvedTbody.innerHTML = '';
+                        }
+                        
+                        const date = new Date();
+                        const timeStr = date.toTimeString().split(' ')[0];
+                        
+                        const newArchivedRow = document.createElement('tr');
+                        newArchivedRow.style.opacity = '0';
+                        newArchivedRow.style.transition = 'opacity 0.5s ease';
+                        newArchivedRow.innerHTML = `
+                            <td style="font-family:monospace; font-weight:700; color:hsl(var(--color-success));">${activeIncidentId}</td>
+                            <td><span style="font-weight:600;">${appName}</span></td>
+                            <td style="color:hsl(var(--text-muted)); font-size:0.8rem;">${desc}</td>
+                            <td><span class="badge-plan pro" style="background:rgba(39, 201, 63, 0.1); color:hsl(var(--color-success)); border-color:rgba(39, 201, 63, 0.3);">${severity}</span></td>
+                            <td style="font-weight:700; color:hsl(var(--text-primary));">${timeStr}</td>
+                            <td style="font-style:italic; font-size:0.8rem; color:hsl(var(--text-secondary));">${note}</td>
+                        `;
+                        resolvedTbody.insertBefore(newArchivedRow, resolvedTbody.firstChild);
+                        
+                        setTimeout(() => {
+                            newArchivedRow.style.opacity = '1';
+                        }, 50);
+                    }
+                    
+                    const activeRows = document.querySelectorAll('#active-incidents-tbody tr');
+                    const pill = document.getElementById('incidents-summary-pill');
+                    const activeCount = activeRows.length;
+                    
+                    if (pill) {
+                        if (activeCount > 0) {
+                            pill.className = "status-pill warning";
+                            pill.innerHTML = `<span class="pulse-dot"></span> ${activeCount} Insiden Aktif`;
+                        } else {
+                            pill.className = "status-pill online";
+                            pill.innerHTML = `<span class="pulse-dot"></span> 0 Insiden Aktif (Sistem Optimal)`;
+                            
+                            const tbody = document.getElementById('active-incidents-tbody');
+                            if (tbody) tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:hsl(var(--text-muted)); font-style:italic; padding:20px; font-size:0.85rem;">Hebat! Semua insiden sistem telah diselesaikan. Uptime status: 100% green.</td></tr>`;
+                        }
+                    }
+                }, 500);
+            }
+
+            closeModal('incident-modal-overlay');
+            showToast(`Insiden ${activeIncidentId} berhasil diselesaikan!`, 'success');
+            addLog('success', 'INCIDENT', `Incident ${activeIncidentId} resolved by Administrator. Resolution Note: ${note}`);
+            activeIncidentId = null;
+        }
+
+        // Automated background logger simulation
+        const sampleLogs = [
+            { tag: 'info', src: 'GATEWAY', msg: 'Incoming request: GET /v1/pos/tenants/acme-corp/inventory' },
+            { tag: 'success', src: 'POS', msg: 'Cached query return: inventory fetch resolved in 4ms (Redis HIT)' },
+            { tag: 'info', src: 'HR', msg: 'Worker task dispatched: compile monthly salaries for Pariwisata Jaya' },
+            { tag: 'info', src: 'GATEWAY', msg: 'Incoming request: POST /v1/school/attendance-check' },
+            { tag: 'success', src: 'SCHOOL', msg: 'Successfully recorded check-in for 142 student units in 14.5ms' },
+            { tag: 'info', src: 'GATEWAY', msg: 'Incoming request: GET /v1/mail/analytics/campaign-99' },
+            { tag: 'info', src: 'MAIL', msg: 'Syncing broadcast stats with SendGrid API' }
+        ];
+
+        // Seed logs initially
+        addLog('info', 'SYSTEM', 'Central Control Tower Admin Interface successfully started.');
+        addLog('info', 'GATEWAY', 'Proxy router bounds to ports: 8080 (HTTP) and 8443 (HTTPS/TLS v1.3).');
+        addLog('success', 'DATABASE', 'Connected securely to PostgreSQL Cockroach Cluster. Pool latency: 1.2ms.');
+
+        // Stream logs at random intervals
+        setInterval(() => {
+            // Pick a log type (bias to info and success)
+            const roll = Math.random();
+            if (roll < 0.75) {
+                const log = sampleLogs[Math.floor(Math.random() * sampleLogs.length)];
+                // Dynamically spice up the log timing/parameters to make it feel alive!
+                let finalMsg = log.msg;
+                if (log.msg.includes('resolved')) {
+                    finalMsg = `Cached query return: inventory fetch resolved in ${Math.floor(Math.random()*15)+1}ms (Redis HIT)`;
+                } else if (log.msg.includes('student')) {
+                    finalMsg = `Successfully recorded check-in for ${Math.floor(Math.random()*150)+50} student units in ${(Math.random()*15+5).toFixed(1)}ms`;
+                }
+                
+                // Don't log if the corresponding SaaS is down!
+                let skip = false;
+                if (log.src === 'POS' && !document.querySelector('#app-pos .switch input').checked) skip = true;
+                if (log.src === 'HR' && !document.querySelector('#app-hr .switch input').checked) skip = true;
+                if (log.src === 'SCHOOL' && !document.querySelector('#app-school .switch input').checked) skip = true;
+                if (log.src === 'MAIL' && !document.querySelector('#app-mail .switch input').checked) skip = true;
+
+                if (!skip) {
+                    addLog(log.tag, log.src, finalMsg);
+                }
+            } else if (roll < 0.95) {
+                // Warning log simulation
+                const warnApps = ['POS', 'HR', 'SCHOOL', 'MAIL'];
+                const app = warnApps[Math.floor(Math.random() * warnApps.length)];
+                addLog('warning', app, `API Rate Limit Warning: IP 185.190.140.22 approached 90% of threshold limit.`);
+            } else {
+                // 5% chance of error
+                const errorTypes = [
+                    { app: 'POS', msg: 'Redis cache validation mismatch: mismatch payload structure' },
+                    { app: 'HR', msg: 'Third party bank API returned code 502 Bad Gateway during payroll sync' },
+                    { app: 'SCHOOL', msg: 'Uploader disk space warning: 94% threshold reached' },
+                    { app: 'MAIL', msg: 'Bounce rate trigger: 4.8% spike detected on campaign broadcast' }
+                ];
+                const err = errorTypes[Math.floor(Math.random() * errorTypes.length)];
+                
+                let skip = false;
+                if (err.app === 'POS' && !document.querySelector('#app-pos .switch input').checked) skip = true;
+                if (err.app === 'HR' && !document.querySelector('#app-hr .switch input').checked) skip = true;
+                if (err.app === 'SCHOOL' && !document.querySelector('#app-school .switch input').checked) skip = true;
+                if (err.app === 'MAIL' && !document.querySelector('#app-mail .switch input').checked) skip = true;
+
+                if (!skip) {
+                    addLog('error', err.app, err.msg);
+                }
+            }
+        }, 4000);
+
+    </script>
+</body>
+</html>
